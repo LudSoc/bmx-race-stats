@@ -124,6 +124,13 @@ function scoreRaw(rank, total, slimD, bests) {
 }
 function yearOf(d) { return (d || '').slice(0, 4); }
 
+// DNS sur toutes les courses de l'événement (≥ 103000) : engagement non compté.
+function isAllDnsSlim(details, rank) {
+  const ds = details || [];
+  if (ds.length) return ds.every(d => d != null && typeof d.r === 'number' && d.r >= 103000);
+  return typeof rank === 'number' && rank >= 103000;
+}
+
 // Année d'un classement de série = dernier événement connu (règle client perfSeriesScore).
 function seriesYear(sm) {
   let maxDate = '';
@@ -169,6 +176,7 @@ function computeFieldFiles(inFiles, { outFile, metaFile, k = PERF_FIELD_K, label
         for (const c of cls.competitors || []) {
           const key = norm((c.fn || '') + ' ' + (c.ln || ''));
           if (!key) continue;
+          if (isAllDnsSlim(c.d, c.rank)) continue;
           const { raw, valid } = scoreRaw(c.rank, total, c.d, bests);
           engs.push({
             key, year, raw, valid,
@@ -284,4 +292,4 @@ if (require.main === module) {
   computeFieldFiles(args.slice(0, -1), { outFile: args[args.length - 1], label: 'CLI' });
 }
 
-module.exports = { computeFieldFiles, classKey, PERF_FIELD_K, FIELD_PASSES, scoreRaw };
+module.exports = { computeFieldFiles, classKey, PERF_FIELD_K, FIELD_PASSES, scoreRaw, isAllDnsSlim };

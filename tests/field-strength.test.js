@@ -51,6 +51,7 @@ function fixtureIndex() {
           comp('A', 1, good), comp('B', 2, good.map(d => ({ ...d, r: 2 }))),
           comp('C', 3, det([['Moto 1', 3], ['Moto 2', 3]])),
           comp('D', 4, det([['Moto 1', 4]])),
+          comp('H', 5, det([['Moto 1', 103000], ['Moto 2', 103000]])),
           { fn: 'E', ln: 'T', gn: 'Club', rank: 101000, d: det([['Moto 1', 101000]]) },
         ] }] },
       { account: { accountCode: 'ffc', accountName: 'FFC' },
@@ -75,7 +76,7 @@ test('computeFieldFiles : fichiers, meta, [fs, n], DNF exclu du plateau', () => 
   const payload = JSON.parse(fs.readFileSync(outFile, 'utf8'));
   assert.equal(payload.v, 1);
   assert.deepEqual(Object.keys(payload.medFs).sort(), ['2025', '2026']);
-  // e1 : R(A..D) ≈ 802/543/389/118 → fs inclusive ≈ 463 (E/DNF exclu : sinon 421), n = 4.
+  // e1 : R(A..D) ≈ 802/543/389/118 → fs inclusive ≈ 463 (E/DNF et H/DNS exclus : sinon 421), n = 4.
   assert.deepEqual(payload.classes['ffc/e1/U19'], [463, 4]);
   assert.equal(payload.medFs['2026'], 463, 'une seule classe → sa fs');
   // e2 (2025) : R(F)≈658, R(G)≈222 → fs = 440, n = 2.
@@ -83,6 +84,14 @@ test('computeFieldFiles : fichiers, meta, [fs, n], DNF exclu du plateau', () => 
   const dnf = BF.scoreRaw(101000, 5, [{ n: 'Moto 1', r: 101000 }], []);
   assert.deepEqual(dnf, { raw: 250, valid: false });
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('isAllDnsSlim : toutes les courses DNS → engagement exclu du plateau', () => {
+  assert.equal(BF.isAllDnsSlim([{ n: 'Moto 1', r: 103000 }, { n: 'Moto 2', r: 103000 }], 5), true);
+  assert.equal(BF.isAllDnsSlim([{ n: 'Moto 1', r: 103000 }, { n: 'Moto 2', r: 2 }], 2), false);
+  assert.equal(BF.isAllDnsSlim([], 103000), true);
+  assert.equal(BF.isAllDnsSlim([], undefined), false);
+  assert.equal(BF.isAllDnsSlim([{ n: 'Moto 1' }], 5), false);
 });
 
 // --- harnais app (fonctions extraites de index.html) ---

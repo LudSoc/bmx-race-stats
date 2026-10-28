@@ -87,6 +87,22 @@
     return false;
   }
 
+  // DNS sur toutes les courses de l'événement : toutes les phases publiées ont un
+  // résultat DNS (≥ 103000). Un rang DNS de classe sans phases suffit aussi ; à
+  // l'inverse, un événement sans résultat publié (phases absentes ou incomplètes)
+  // ne prouve rien et reste compté.
+  function isAllDnsEvent(c) {
+    if (!c) return false;
+    const details = c.d || c.competitorRankDetails || [];
+    if (details.length) {
+      return details.every(d => {
+        const r = d == null ? null : (d.result !== undefined ? d.result : d.r);
+        return typeof r === 'number' && r >= 103000;
+      });
+    }
+    return typeof c.rank === 'number' && c.rank >= 103000;
+  }
+
   // ===== Expansion de l'index (clés courtes → champs complets) =====
   // opts.details : true (défaut) = tout ; false = noms seuls (mode économe en
   // mémoire) ; 'chrono' = noms + PHASES CHRONOMÉTRÉES seules, en champs minimaux
@@ -97,6 +113,7 @@
     const withSeries = !opts || opts.series !== false;
     for (const ev of (idx.events || [])) {
       for (const cls of (ev.classes || [])) {
+        if (Array.isArray(cls.competitors)) cls.competitors = cls.competitors.filter(c => !isAllDnsEvent(c));
         for (const c of (cls.competitors || [])) {
           c.firstName = c.fn; c.lastName = c.ln; c.groupName = c.gn;
           // Année de naissance (by) exposée ; l'app dérive l'âge = année de l'événement − by.
@@ -535,6 +552,7 @@
   window.BmxCommon = {
     norm, escape, humanError, zScore,
     isFinalPhase, isMotoPhase, isSemiPhase, isTimeTrialPhase, isNotTimedPhase, num, perfHasKnockout,
+    isAllDnsEvent,
     expandIndex, INDEX_CACHE_NAME, openIndexCache, loadIndexCached,
     PERF_LEVEL_COEFS, PERF_RANG_EXP, PERF_CHRONO_W, PERF_FIELD_K, PERF_SHRINK_M, PERF_SHRINK_DIV, PERF_DNF_SCORES,
     loadFieldStrength, perfShrinkMean, perfWeight, fieldAdjust, applyFieldScore,

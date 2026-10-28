@@ -89,6 +89,29 @@ test('expandIndex : superset + mode slim', () => {
   assert.equal(light.events[0].classes[0].competitors[0].firstName, 'A');
 });
 
+test('isAllDnsEvent : toutes les courses DNS (≥ 103000)', () => {
+  assert.equal(SC.isAllDnsEvent({ rank: 8, d: [{ n: 'Moto 1', r: 103000 }, { n: 'Moto 2', r: 103000 }] }), true);
+  assert.equal(SC.isAllDnsEvent({ rank: 8, competitorRankDetails: [{ phaseName: 'Moto 1', result: 103000 }] }), true);
+  assert.equal(SC.isAllDnsEvent({ rank: 103000 }), true, 'DNS de classe sans phase');
+  assert.equal(SC.isAllDnsEvent({ rank: undefined }), false, 'aucune donnée publiée');
+  assert.equal(SC.isAllDnsEvent({ rank: 8, d: [{ n: 'Moto 1', r: 103000 }, { n: 'Moto 2', r: 4 }] }), false, 'une course courue');
+  assert.equal(SC.isAllDnsEvent({ rank: 8, d: [{ n: 'Moto 1' }] }), false, 'résultat inconnu');
+  assert.equal(SC.isAllDnsEvent({ rank: 8, d: [{ n: 'Moto 1', r: 101000 }] }), false, 'DSQ ≠ DNS');
+  assert.equal(SC.isAllDnsEvent({ rank: 8, d: [{ n: 'Moto 1', r: 103000 }], competitorRankDetails: [] }), true, 'd prime sur détails chrono vides');
+});
+
+test('expandIndex : événement DNS intégral retiré', () => {
+  const slim = { events: [{ event: {}, account: {}, classes: [{ total: 2, competitors: [
+    { fn: 'A', ln: 'B', rank: 1, d: [{ n: 'Moto 1', r: 1 }] },
+    { fn: 'C', ln: 'D', rank: 2, d: [{ n: 'Moto 1', r: 103000 }] },
+  ] }] }], series: [] };
+  const full = SC.expandIndex(JSON.parse(JSON.stringify(slim)));
+  assert.equal(full.events[0].classes[0].competitors.length, 1);
+  assert.equal(full.events[0].classes[0].competitors[0].firstName, 'A');
+  const chrono = SC.expandIndex(JSON.parse(JSON.stringify(slim)), { details: 'chrono' });
+  assert.equal(chrono.events[0].classes[0].competitors.length, 1, 'filtrage aussi en mode chrono');
+});
+
 // --- chargeur (fetch stubbé, pas de Cache API sous node) ---
 test('loadIndexCached : meta + réseau + expansion', async () => {
   const payload = JSON.stringify({ generated: '2026-09-08T00:00:00.000Z', events: [{ event: { eventId: 'e1' }, account: {}, classes: [{ competitors: [{ fn: 'A', ln: 'B' }] }] }], series: [] });

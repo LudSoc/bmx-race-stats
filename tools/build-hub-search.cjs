@@ -57,6 +57,13 @@ const isExcludedName = (fn, ln) => {
   return false;
 };
 
+// DNS sur toutes les courses de l'événement (≥ 103000) : engagement non compté.
+const isAllDnsSlim = c => {
+  const ds = (c && c.d) || [];
+  if (ds.length) return ds.every(d => d != null && typeof d.r === 'number' && d.r >= 103000);
+  return !!(c && typeof c.rank === 'number' && c.rank >= 103000);
+};
+
 const freq = new Map(); // normKey -> { n, c, e }
 const norm = s => (s || '').toString().toLowerCase()
   .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -67,6 +74,7 @@ for (const ev of (idx.events || [])) {
   for (const cls of (ev.classes || [])) {
     for (const c of (cls.competitors || [])) {
       if (isExcludedName(c.fn, c.ln)) { excludedHits++; continue; }
+      if (isAllDnsSlim(c)) continue;
       const name = `${c.fn || ''} ${c.ln || ''}`.trim();
       if (!name) continue;
       total++;
@@ -83,6 +91,7 @@ for (const ev of (idx.events || [])) {
   for (const cls of (ev.classes || [])) {
     for (const c of (cls.competitors || [])) {
       if (isExcludedName(c.fn, c.ln)) continue;
+      if (isAllDnsSlim(c)) continue;
       const name = `${c.fn || ''} ${c.ln || ''}`.trim();
       if (!name || !c.gn) continue;
       const key = norm(name);
