@@ -15,6 +15,14 @@
 
 const { createHash } = require('crypto');
 const fs = require('fs');
+
+// Écriture atomique : fichier temporaire voisin puis rename — un build interrompu
+// ne laisse jamais un JSON tronqué à la place de l'ancien (cf. docs/ARCHITECTURE.md).
+function writeAtomic(file, content) {
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, content);
+  fs.renameSync(tmp, file);
+}
 const path = require('path');
 
 const BASE = 'https://results.jstiming.com';
@@ -368,12 +376,12 @@ async function buildEvent(card, stats) {
 // =====================================================================
 function writeOutputs(index, indexEvents) {
   const json = JSON.stringify(index);
-  fs.writeFileSync('uec-index.json', json);
+  writeAtomic('uec-index.json', json);
 
   const eventsNdjson = indexEvents.map(e => JSON.stringify(e)).join('\n') + '\n';
-  fs.writeFileSync('uec-index.events.ndjson', eventsNdjson);
+  writeAtomic('uec-index.events.ndjson', eventsNdjson);
 
-  fs.writeFileSync('uec-index.meta.json', JSON.stringify({
+  writeAtomic('uec-index.meta.json', JSON.stringify({
     generated: index.generated,
     index: { sha256: sha256(json), sizeBytes: Buffer.byteLength(json, 'utf8') },
     events: { sha256: sha256(eventsNdjson), sizeBytes: Buffer.byteLength(eventsNdjson, 'utf8') },

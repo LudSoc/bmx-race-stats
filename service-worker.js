@@ -6,7 +6,11 @@ const INDEX_CACHE_NAME = 'bmx-index-v1';
 const ASSETS = ['./', './index.html'];
 // Index de données volumineux régénérés chaque semaine : on ne les met JAMAIS en cache
 // (ils passent directement par le navigateur, comme avant)
-const NO_CACHE = ['pilots-index.json', 'uci-index.json', 'uec-index.json'];
+const NO_CACHE = [
+  'pilots-index.json', 'uci-index.json', 'uec-index.json', 'uci-worldcup-index.json',
+  'lona-index.json', 'perf-rankings.json', 'hub-search.json',
+  'field-strength-fr.json', 'field-strength-uec.json',
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -37,8 +41,12 @@ self.addEventListener('fetch', e => {
   // resservir l'ancienne version jusqu'à 10 min sans la re-télécharger.
   const freshFetch = fetch(e.request, { cache: 'no-cache' })
     .then(response => {
-      const clone = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
+      // Seules les réponses OK sont mises en cache : une 404/500 ne doit jamais
+      // remplacer la bonne copie servie hors-ligne.
+      if (response.ok) {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
+      }
       return response;
     })
     .catch(() => caches.match(e.request))

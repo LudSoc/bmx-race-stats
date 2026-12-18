@@ -8,15 +8,42 @@ const DELAY_MS = 150;
 
 // Exclusions RGPD (opposition art. 21 / erreurs d'attribution) — cf. build-exclusions.js
 const { lazyExclusions, filterCompetitors } = require('./build-exclusions.js');
+const { inferClassSex, normalizeClassCode } = require('./class-code.js');
 const exclusions = lazyExclusions();
 const excludedApplied = new Map(); // clé normalisée → nb d'entrées retirées (trace)
+const recodedApplied = new Map(); // code déclaré → code normalisé (trace)
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// Timeout + retry (même esprit que build-uciworldcup.js) : un appel lent ou une
+// erreur passagère (réseau, 5xx, 429) ne doit pas faire échouer la région entière.
+// Un 4xx définitif (404…) n'est pas rejoué. User-Agent identifiable pour qu'un
+// opérateur puisse nous reconnaître dans ses logs.
+const FETCH_TIMEOUT_MS = 30_000;
+const FETCH_RETRIES = 3;
+const UA = 'bmx-race-stats-index-builder (+https://github.com/LudSoc/bmx-race-stats)';
+
 async function fetchJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} — ${url}`);
-  return res.json();
+  let lastErr = null;
+  for (let k = 1; k <= FETCH_RETRIES; k++) {
+    let retryable = true;
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/json' },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) {
+        retryable = res.status >= 500 || res.status === 429;
+        throw new Error(`HTTP ${res.status} — ${url}`);
+      }
+      return await res.json();
+    } catch (e) {
+      lastErr = e;
+      if (!retryable || k === FETCH_RETRIES) break;
+      await sleep(1000 * k);
+    }
+  }
+  throw lastErr;
 }
 
 const norm = s => (s || '').toLowerCase()
@@ -126,9 +153,15 @@ async function buildRegion(regionCode, outFile) {
           for (const [k, v] of f.droppedKeys) excludedApplied.set(k, (excludedApplied.get(k) || 0) + v);
           if (!f.kept.length) return null;
           const year = Number((ev.eventDate || '').slice(0, 4)) || null;
+          const declared = cls.perpetualClassCode || null;
+          const code = normalizeClassCode(declared, inferClassSex(f.kept));
+          if (code !== declared) {
+            const key = `${declared}→${code}`;
+            recodedApplied.set(key, (recodedApplied.get(key) || 0) + 1);
+          }
           return {
             className: cls.className || '',
-            perpetualClassCode: cls.perpetualClassCode || null,
+            perpetualClassCode: code,
             total: f.kept.length,
             competitors: f.kept.map(c => slimCompetitor(c, year)),
           };
@@ -194,9 +227,15 @@ async function buildRegion(regionCode, outFile) {
           { account: account.accountCode, date: seriesDate });
         for (const [k, v] of f.droppedKeys) excludedApplied.set(k, (excludedApplied.get(k) || 0) + v);
         if (!f.kept.length) return null;
+        const declared = cls.perpetualClassCode || null;
+        const code = normalizeClassCode(declared, inferClassSex(f.kept));
+        if (code !== declared) {
+          const key = `${declared}→${code}`;
+          recodedApplied.set(key, (recodedApplied.get(key) || 0) + 1);
+        }
         return {
           className: cls.className || '',
-          perpetualClassCode: cls.perpetualClassCode || null,
+          perpetualClassCode: code,
           total: f.kept.length,
           competitors: f.kept.map(slimSeriesCompetitor),
         };
@@ -224,7 +263,12 @@ async function buildRegion(regionCode, outFile) {
   };
 
   const json = JSON.stringify(index);
-  const { writeFileSync } = await import('fs');
+  const fs = await import('fs');
+  const writeFileSync = (file, content) => {
+    const tmp = `${file}.${process.pid}.tmp`; // écriture atomique : tmp puis rename
+    fs.writeFileSync(tmp, content);
+    fs.renameSync(tmp, file);
+  };
   writeFileSync(outFile, json);
 
   // Variante NDJSON (un événement par ligne) pour les clients mobiles :
@@ -266,6 +310,10 @@ async function buildRegion(regionCode, outFile) {
   if (excludedApplied.size) {
     const n = [...excludedApplied.values()].reduce((a, b) => a + b, 0);
     console.log(`Exclusions RGPD : ${n} entrée(s) retirée(s) — ${excludedApplied.size} règle(s) appliquée(s)`);
+  }
+  if (recodedApplied.size) {
+    const n = [...recodedApplied.values()].reduce((a, b) => a + b, 0);
+    console.log(`Codes de classe normalisés : ${n} classe(s) — ${recodedApplied.size} combinaison(s)`);
   }
 }
 

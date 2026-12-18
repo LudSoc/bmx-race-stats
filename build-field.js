@@ -26,6 +26,14 @@
 const { createHash } = require('crypto');
 const fs = require('fs');
 
+// Écriture atomique : fichier temporaire voisin puis rename — un build interrompu
+// ne laisse jamais un JSON tronqué à la place de l'ancien (cf. docs/ARCHITECTURE.md).
+function writeAtomic(file, content) {
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, content);
+  fs.renameSync(tmp, file);
+}
+
 const PERF_FIELD_K = 0.3;   // (dupliqué côté client : BmxCommon.PERF_FIELD_K — testé égal)
 const FIELD_PASSES = 2;
 
@@ -267,10 +275,10 @@ function computeFieldFiles(inFiles, { outFile, metaFile, k = PERF_FIELD_K, label
   const generated = new Date().toISOString();
   const payload = { v: 1, generated, medFs, classes };
   const json = JSON.stringify(payload);
-  fs.writeFileSync(outFile, json);
+  writeAtomic(outFile, json);
   const sha256 = createHash('sha256').update(json, 'utf8').digest('hex');
   const mf = metaFile || outFile.replace(/\.json$/, '.meta.json');
-  fs.writeFileSync(mf, JSON.stringify({
+  writeAtomic(mf, JSON.stringify({
     generated,
     index: { sha256, sizeBytes: Buffer.byteLength(json, 'utf8') },
   }, null, 2) + '\n');
