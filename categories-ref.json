@@ -1,18 +1,19 @@
 {
   "_meta": {
     "title": "Référentiel des catégories BMX Race",
-    "version": 3,
+    "version": 4,
     "scope": "Ensemble des 206 codes FR + 55 codes UCI Mondiaux + 4 codes World Cup + 47 codes UEC. Namespace par source (collisions G10..G16 entre FR et UEC résolues).",
     "reference": "Annexes FFC 2026 — Annexe 2 (internationales) / Annexe 3 (nationales)",
     "buildingBlocks": "index des événements pilots-index.json (2023-2026), LRP 2026",
-    "updated": "2026-09-15",
+    "updated": "2026-12-02",
     "decisionLog": [
       "FFC BMX * (zone nord-est/ouest, sud-est/ouest) = courses NATIONALES",
       "Suffixe N = national (y compris porté par des orgas de comité)",
       "Un même code peut changer de niveau selon l'orga (ex. H1724 @FED=national / @comité=régional)",
       "Couverture complète de l'index (206 codes). Libellés CdF « Fille/Garçon N ans » ramenés aux tranches U canoniques (Annexe 3). Codes Novice/espoir isolés (suffixe GNR). Supercross = derby 20\" réservé (FED). UFF/G = Challenge France national.",
       "Ajout des codes internationaux sous namespaces séparés categoriesUci/WC/Uec (level 'uci'/'uec'). Collisions FR/UEC (G10..G16) résolues par namespace.",
-      "Niveau 'club' supprimé : les 4 codes spécifiques au club ESC BICROSS (C15+F, C1724, C1729, C30+) reclassés 'regional'."
+      "Niveau 'club' supprimé : les 4 codes spécifiques au club ESC BICROSS (C15+F, C1724, C1729, C30+) reclassés 'regional'.",
+      "Grille FFC 2026 pivot : 7FR/7GR (« 7 ans ») passent de fU7/gU7 à fU9/gU9 (U7 = 5-6 ans, U9 = 7-8 ans). Tranches et bandes recoupées dans categories-2026.json."
     ]
   },
   "orgLevels": {
@@ -122,19 +123,19 @@
       "label": "Fille 7 ans",
       "format": "20p",
       "sex": "F",
-      "tranche": "UU7 Fille",
-      "trancheKey": "fU7",
+      "tranche": "UU9 Fille",
+      "trancheKey": "fU9",
       "level": "regional",
-      "note": "Clubs/comités — libellé local « Fille 7 ans » = tranche U7."
+      "note": "Clubs/comités — libellé local « Fille 7 ans » = tranche U9 (grille FFC 2026 : U9 = 7-8 ans, U7 = 5-6)."
     },
     "7GR": {
       "label": "Garçon 7 ans",
       "format": "20p",
       "sex": "M",
-      "tranche": "UU7 Garçon",
-      "trancheKey": "gU7",
+      "tranche": "UU9 Garçon",
+      "trancheKey": "gU9",
       "level": "regional",
-      "note": "Clubs/comités — libellé local « Garçon 7 ans » = tranche U7."
+      "note": "Clubs/comités — libellé local « Garçon 7 ans » = tranche U9 (grille FFC 2026 : U9 = 7-8 ans, U7 = 5-6)."
     },
     "8FR": {
       "label": "Fille 8 ans",
