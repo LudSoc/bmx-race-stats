@@ -9,6 +9,15 @@ fonctionnelles, `docs/superpowers/specs/`.
 
 ## 1. Les 7 dépôts
 
+> **État réel (décembre 2026) : seul `bmx-race-tools` (le monorepo) est partagé et déployé.**
+> Les 5 dépôts d'apps (`sqorz_hub`, `club_stats`, `h2h_stats`, `category_stats`,
+> `ranking_stats`) ne sont **plus utilisés** : leur dernier travail date de septembre et
+> les apps du monorepo ont évolué depuis (année de naissance, mentions légales, vue
+> Catégorie par tranche nationale, CSS mobile…). **Toute évolution des apps se fait dans
+> le monorepo.** `sqorz_stats` (`LudSoc/bmx-race-stats`) reste utilisé pour les **builds de
+> données et le cron hebdomadaire** (et son Pages sert `common.js` et `categories-ref.json`
+> en repli). Les lignes ci-dessous décrivent l'organisation d'origine.
+
 Le dossier de travail `sqorz_tools/` n'est **pas** un dépôt : il regroupe 7 dépôts
 git indépendants (un `.gitignore` à la racine protège les secrets en cas de futur
 `git init`).
@@ -97,7 +106,7 @@ Points à retenir :
   tranche d'âge) et classes avec un trou de grille (« Femme 19 ans et + », 23-24 ans).
   Aujourd'hui 38 classes sur 76 (4 415 pilotes sur 5 304). Le fichier est servi par le
   Pages de `bmx-race-stats` (il suffit qu'il soit commité dans `sqorz_stats`) ; absent,
-  l'app garde les codes `LONA:…`. `tools/build-perf-rankings.cjs` applique le même mapping (sinon le Classement afficherait deux « U9 Garçon »). Stats pilote et Club ne l'utilisent pas.
+  l'app garde les codes `LONA:…`. `tools/build-perf-rankings.cjs` applique le même mapping (sinon le Classement afficherait deux « U9 Garçon »). Stats pilote et Club ne l'utilisent pas. **Dans le monorepo**, la vue Catégorie est organisée par tranche nationale (`nat:<tranche>`, âge + sexe du pilote) : elle lit `stats/categories-2026.json` (copié par `sync-index-metas.yml`) pour connaître le sexe, le format et la tranche (`ffcTranche`) de chaque classe `LONA:…` ; un pilote Lona sans année de naissance (classe multi-années) est rangé dans la tranche unique de sa classe.
 
 ---
 
