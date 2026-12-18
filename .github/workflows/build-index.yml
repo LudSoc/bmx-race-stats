@@ -57,6 +57,46 @@ jobs:
           sparse-checkout: clubs.json
           sparse-checkout-cone-mode: false
 
+      # --- Lona Racing : étape ISOLÉE (collecte + build, SANS publication) ------
+      # Lona est une appli WEBDEV sans API : crawl via un vrai navigateur. C'est
+      # la source la plus fragile (site, libellé de catégorie inconnu, gabarit).
+      # continue-on-error : un échec ne bloque ni ne tronque les autres index.
+      # Placée AVANT la génération pour que hub-search.json et perf-rankings.json
+      # (qui agrègent les pilotes Lona) voient lona-index.json. La publication sur
+      # R2 vient plus bas, après le garde-fou commun, et seulement si cette étape a
+      # réussi. Chrome est déjà présent sur ubuntu-latest ; playwright-core est
+      # installé à la volée (--no-save : aucune dépendance ajoutée au dépôt).
+      - name: Lona Racing — collecte et build (isolé)
+        id: lona
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          EXCLUDE_HMAC_KEY: ${{ secrets.EXCLUDE_HMAC_KEY }}
+          CLUBS_JSON: bmx-race-tools/clubs.json # noms de clubs Lona → codes Sqorz (checkout auxiliaire ci-dessus)
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          echo "Chrome : $CHROME_PATH"
+          npm i --no-save --no-audit --no-fund playwright-core
+          rm -rf .cache/lona
+          node tools/crawl-lona.cjs
+          node build-lona.js --dir .cache/lona
+          node tools/check-publish.cjs lona-index
+
+      - name: Lona — repli sur l'index déjà publié si l'étape a échoué
+        # Sans lona-index.json local, hub-search et perf-rankings perdraient les
+        # pilotes Lona cette semaine : on reprend la dernière version publiée sur R2.
+        if: steps.lona.outcome == 'failure'
+        run: |
+          echo "::warning::Étape Lona en échec : les autres index sont publiés normalement, l'ancien lona-index.json reste sur R2 (meta Lona non commitée). Voir les logs de l'étape « Lona Racing »."
+          git checkout -- lona-index.meta.json 2>/dev/null || rm -f lona-index.meta.json
+          if curl -fsSL --retry 2 "https://pub-7af06f138c97425f8062b881846803cb.r2.dev/lona-index.json" -o lona-index.json; then
+            node -e "JSON.parse(require('fs').readFileSync('lona-index.json','utf8'))" && echo "Repli : lona-index.json repris depuis R2."
+          else
+            rm -f lona-index.json
+            echo "::warning::Pas d'index Lona publié à reprendre : hub-search et perf-rankings seront générés sans Lona cette semaine."
+          fi
+
       - name: Générer les index (Sqorz + UEC/JSTiming + Coupe du monde UCI) et les forces de plateau
         env:
           EXCLUDE_HMAC_KEY: ${{ secrets.EXCLUDE_HMAC_KEY }}
@@ -115,13 +155,23 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_OUTPUT, 'changed=' + changed + '\n');
           EOF
 
+      - name: Garde-fou avant publication (JSON valides, taille ≥ 90 % de la semaine précédente)
+        # Si un crawl a renvoyé peu ou pas de données (API en panne, page
+        # changée…), on s'arrête ICI : rien n'est publié, rien n'est commité, les
+        # index sur R2 restent ceux de la semaine précédente. Détail et seuils :
+        # tools/check-publish.cjs. Les deux fichiers commités (perf-rankings,
+        # hub-search) sont simplement vérifiés lisibles.
+        run: |
+          node tools/check-publish.cjs pilots-index uci-index uec-index uci-worldcup-index field-strength-fr field-strength-uec
+          node -e "for (const f of ['perf-rankings.json','hub-search.json']) { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('OK  ' + f); }"
+
       # NB : la politique CORS du bucket est configurée une seule fois dans le
       # dashboard Cloudflare (R2 → bucket → Settings → CORS Policy). Le jeton S3
       # « Object Read & Write » n'a pas les droits pour la modifier via l'API.
 
       # Upload inconditionnel : `aws s3 cp` est idempotent et le bucket peut
       # être vide ou partiel même quand le sha n'a pas changé (premier run,
-      # objet supprimé...) — on republie toujours les 12 fichiers.
+      # objet supprimé...) — on republie toujours les 10 fichiers (le garde-fou ci-dessus a validé).
       - name: Publier les index sur R2
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -150,6 +200,19 @@ jobs:
             echo "Publié : $f"
           done
 
+      - name: Publier lona-index.json sur R2 (si l'étape Lona a réussi)
+        if: steps.lona.outcome == 'success'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          aws s3 cp lona-index.json "s3://${{ secrets.R2_BUCKET_NAME }}/lona-index.json" \
+            --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com" \
+            --content-type application/json \
+            --cache-control "public, max-age=300"
+          echo "Publié : lona-index.json"
+
       - name: Ne plus suivre les gros fichiers (publiés sur R2)
         if: steps.changed.outputs.changed == 'true'
         run: |
@@ -162,6 +225,8 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pilots-index.meta.json uci-index.meta.json uec-index.meta.json uci-worldcup-index.meta.json field-strength-fr.meta.json field-strength-uec.meta.json perf-rankings.json hub-search.json
+          # La meta Lona n'est commitée que si Lona a réellement été publié sur R2.
+          if [ "${{ steps.lona.outcome }}" = "success" ]; then git add lona-index.meta.json; fi
           if git diff --cached --quiet; then
             echo "Aucun changement — rien à commiter."
           else
