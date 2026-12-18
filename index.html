@@ -1272,6 +1272,7 @@
   let uciIndex = null; // index UCI (Mondiaux BMX Racing) — chargé en parallèle, optionnel
   let uecIndex = null; // index UEC (Coupe/Championnats d'Europe, JSTiming) — optionnel
   let wcIndex = null; // index Coupe du monde UCI — fusionné dans le niveau UCI (même coef, pas de recouvrement)
+  let lonaIndex = null; // index Lona Racing (engagés + classements quand publiés) — optionnel
   let perfFrField = null;  // { classes, medFs } — forces de plateau FR (indice v2, optionnel)
   let perfUecField = null; // idem UEC — silent fallback v1 si absents
   let lrpLevels = null;    // nom normalisé -> { level:'national'|'regional', elite } (pilots-lrp-2026.json, optionnel)
@@ -1358,7 +1359,10 @@
     return { events, series };
   }
   function searchLocal(query) {
-    return searchInIndex(pilotsIndex, query);
+    const base = searchInIndex(pilotsIndex, query);
+    if (!lonaIndex) return base;
+    const lona = searchInIndex(lonaIndex, query);
+    return { events: base.events.concat(lona.events), series: base.series };
   }
   function searchUci(query) {
     // Coupe du monde fusionnée dans le niveau UCI (spec World Cup §4).
@@ -1373,7 +1377,7 @@
   // --- Cache des derniers résultats de recherche ---
   // Versionné : à chaque changement de format des données en cache (ex. ajout des
   // chronos tm/ht/ct) on incrémente, pour ignorer les caches périmés (D8 spec chronos).
-  const RESULTS_CACHE_VERSION = 3; // V3 : ajout des matches UEC (spec UEC §5.4)
+  const RESULTS_CACHE_VERSION = 7; // V7 : année de naissance Lona (V6 : classements Lona) — invalide les caches Lona sans by/rangs
   const RESULTS_CACHE_KEY = 'bmxResultsCacheV' + RESULTS_CACHE_VERSION;
   const RESULTS_CACHE_TTL = 6 * 60 * 60 * 1000; // 6h
 
@@ -1543,9 +1547,8 @@
   // Pré-index des noms distincts (index FR) : construit UNE fois au chargement,
   // pour ne pas rescanner tout l'index à chaque frappe dans l'autocomplétion.
   let nameIndex = null; // normKey -> { firstName, lastName, groupName, count }
-  function buildNameIndex() {
-    nameIndex = new Map();
-    for (const evEntry of (pilotsIndex.events || [])) {
+  function addToNameIndex(index) {
+    for (const evEntry of (index.events || [])) {
       for (const cls of (evEntry.classes || [])) {
         for (const c of (cls.competitors || [])) {
           const key = norm((c.firstName || '') + ' ' + (c.lastName || '')).trim();
@@ -1557,6 +1560,11 @@
         }
       }
     }
+  }
+  function buildNameIndex() {
+    nameIndex = new Map();
+    addToNameIndex(pilotsIndex);
+    if (lonaIndex) addToNameIndex(lonaIndex); // Lona chargé avant l'index FR (rare)
   }
   function searchPilotsForAc(query) {
     if (!nameIndex || !norm(query)) return { items: [], total: 0 };
@@ -1673,6 +1681,7 @@
     uci:    'https://bmx-race.local/cache/uci-index.json',
     uec:    'https://bmx-race.local/cache/uec-index.json',
     wc:     'https://bmx-race.local/cache/uci-worldcup-index.json',
+    lona:   'https://bmx-race.local/cache/lona-index.json',
   };
   // Clés cache des forces de plateau (indice v2, cf. BmxCommon.loadFieldStrength).
   const FIELD_CACHE_URLS = {
@@ -1710,6 +1719,7 @@
       { tag: 'FR', iso: pilotsIndex && pilotsIndex.generated },
       { tag: 'UEC', iso: uecIndex && uecIndex.generated },
       { tag: 'UCI', iso: uciIso },
+      { tag: 'LONA', iso: lonaIndex && lonaIndex.generated },
     ]);
   }
 
@@ -1768,8 +1778,24 @@
     if (lastSearchKey || document.querySelector('.pilot-card')) renderFiltered();
   }
 
+  // Lona Racing (lona-index.json) : engagés + classements, schéma slim commun, mis en
+  // forme comme un index Sqorz (un compte « lona »). Optionnel : absent = rien.
+  // Publié sur R2 par le workflow hebdo (étape isolée) ; le fichier local sert de secours.
+  async function loadLonaIndex() {
+    try {
+      // Schéma slim commun à tous les index : chargé comme UCI/UEC (R2, cache piloté par la meta).
+      lonaIndex = await loadIndexCached({ ...indexCfg('lona', 'index Lona Racing', 1_000_000), quiet: true });
+      // Les pilotes présents seulement chez Lona doivent aussi sortir de l'autocomplétion.
+      if (nameIndex) addToNameIndex(lonaIndex);
+    } catch (e) {
+      console.warn('[bmx] lona-index.json indisponible :', e && e.message);
+      lonaIndex = null;
+    }
+  }
+
   async function loadSecondaryIndexes() {
-    const [uci, uec, wc] = await Promise.all([
+    const [, uci, uec, wc] = await Promise.all([
+      loadLonaIndex(),
       loadIndexCached({ ...indexCfg('uci', 'index UCI', 8_000_000), quiet: true }).catch(e => {
         console.warn('[bmx] uci-index.json indisponible :', e.message);
         return { events: [], series: [] };
@@ -1805,6 +1831,9 @@
   function refreshSearchWithSecondary() {
     if (!lastSearchKey || norm(nameInp.value.trim()) !== lastSearchKey) return;
     const q = nameInp.value.trim();
+    const { events: localMatches, series: localSeriesMatches } = searchLocal(q);
+    lastMatches = localMatches;
+    lastSeriesMatches = localSeriesMatches;
     const { events: uciMatches, series: uciSeriesMatches } = searchUci(q);
     const { events: uecMatches } = searchUec(q);
     lastUciMatches = uciMatches;
@@ -2102,6 +2131,8 @@
   function eventUrl(accountCode, eventId, event) {
     // Coupe du monde UCI : pas de page Sqorz → lien vers la manche sur uci.org (ou rien).
     if (accountCode === 'uciworldcup') return (event && event.url) || null;
+    // Lona Racing : pas de page Sqorz → lien vers la page Engagés sur lona-racing.fr.
+    if (accountCode === 'lona') return (event && event.url) || null;
     if (!accountCode || !eventId) return null;
     return `${SQORZ_SITE}/org/${encodeURIComponent(accountCode)}/event/${encodeURIComponent(eventId)}`;
   }
@@ -2115,6 +2146,7 @@
   }
   function classUrl(accountCode, eventId, perpetualClassCode, event) {
     if (accountCode === 'uciworldcup') return (event && event.url) || null;
+    if (accountCode === 'lona') return (event && event.url) || null;
     const base = eventUrl(accountCode, eventId);
     if (!base || !perpetualClassCode) return null;
     return `${base}/class/${encodeURIComponent(perpetualClassCode)}`;
@@ -3251,7 +3283,12 @@
       a.scores += o.score; a.w += o.w; a.n++;
       a.dnfN += o.nDnf || 0;
     };
-    for (const m of events) { const e = perfEngagement(m); acc(e.year, { score: applyFieldScore(e.raw, coef, fieldKeyOfEvent(m), e.year, fieldCtxFor(m), e.nDnf), w: perfWeight(m.totalParticipants, e.nDnf), nDnf: e.nDnf }); }
+    for (const m of events) {
+      // Lona Racing compte comme une course régionale classée (rang final seul, sans force
+      // de plateau : repli v1) — même règle que tools/build-perf-rankings.cjs.
+      const e = perfEngagement(m);
+      acc(e.year, { score: applyFieldScore(e.raw, coef, fieldKeyOfEvent(m), e.year, fieldCtxFor(m), e.nDnf), w: perfWeight(m.totalParticipants, e.nDnf), nDnf: e.nDnf });
+    }
     const years = [...byYear.keys()].filter(y => y !== '????').sort((a, b) => b.localeCompare(a));
     const yearRows = years.map(y => {
       const a = byYear.get(y);
@@ -3389,13 +3426,15 @@
           const cls = m.cls;
           const total = m.totalParticipants;
           const rk = c.rank;
+          const lonaNoRank = m.account.accountCode === 'lona' && rk == null;
+          const specialRk = specialResultLabel(rk) != null;
           const pillClass = rk === 1 ? 'r1' : rk === 2 ? 'r2' : rk === 3 ? 'r3' : (rk && rk <= 8 ? 'r8' : '');
-          const pct = percentile(rk, total);
+          const pct = specialRk ? null : percentile(rk, total);
           const totalTxt = total && pct != null ? `<div>sur ${total} pilotes</div>` : '';
           const pctClass = pct == null ? '' : (pct <= 10 ? 'elite' : pct <= 25 ? 'good' : '');
-          const pctTxt = pct != null
+          const pctTxt = specialRk ? '' : (pct != null
             ? `<div><span class="top-pct ${pctClass}">top ${pct}%</span></div>`
-            : (rk != null && total ? `<div><span class="top-pct">${ordFr(rk)} / ${total}</span></div>` : '');
+            : (rk != null && total ? `<div><span class="top-pct">${ordFr(rk)} / ${total}</span></div>` : ''));
           const phaseCtx = { accountCode: m.account.accountCode, eventId: m.event.eventId, perpetualClassCode: cls.perpetualClassCode };
           const phases = (c.competitorRankDetails || []).map(d => phaseTag(d, phaseCtx)).join('');
           const clUrl = classUrl(m.account.accountCode, m.event.eventId, cls.perpetualClassCode, m.event);
@@ -3415,7 +3454,7 @@
                   <div><span class="lbl">Classement</span></div>
                   ${totalTxt}${pctTxt}
                 </div>
-                <div class="rank-pill ${pillClass}" title="Classement final de la catégorie">${specialResultLabel(rk) ?? rk ?? '—'}</div>
+                <div class="rank-pill ${pillClass}" title="${lonaNoRank ? 'Engagé sur cette épreuve (classement non publié)' : 'Classement final de la catégorie'}">${lonaNoRank ? 'Engagé' : (specialResultLabel(rk) ?? rk ?? '—')}</div>
               </div>
             </div>
             ${chronoLinesForMatch(m)}`);

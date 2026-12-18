@@ -28,6 +28,10 @@ const NATIONAL = new Set(['ffc', 'ffcbmxne', 'ffcbmxno', 'ffcbmxso', 'ffcbmxsude
 const SOURCES = [
   { tag: 'FR', index: 'pilots-index.json', field: 'field-strength-fr.json', club: true,
     coef: ev => (NATIONAL.has(ev.account && ev.account.accountCode) ? 1.0 : 0.93) },
+  // Lona Racing : courses de clubs FR (régional), classement final seul, sans force de
+  // plateau (clé absente → repli v1 silencieux). Source optionnelle (fichier absent = ignorée).
+  { tag: 'LONA', index: 'lona-index.json', field: null, club: true,
+    coef: () => SC.PERF_LEVEL_COEFS.regional },
   { tag: 'UEC', index: 'uec-index.json', field: 'field-strength-uec.json', club: false,
     coef: () => SC.PERF_LEVEL_COEFS.uec },
   { tag: 'UCI', index: 'uci-index.json', field: null, club: false,
@@ -45,11 +49,19 @@ for (const s of SOURCES) {
 }
 if (!loaded.length) throw new Error('aucune source de données');
 
+// Classes Lona tombant dans UNE seule tranche FFC → catégorie régionale Sqorz (ex. « G de 2019 »
+// → U9GR), comme dans l'app Catégorie. categories-2026.json absent : codes LONA:… conservés.
+const LONA_FFC = {};
+try {
+  const m = JSON.parse(fs.readFileSync(path.join(SQORZ, 'categories-2026.json'), 'utf8'));
+  for (const c of Object.values((m.lona && m.lona.classes) || {})) if (c.code && c.ffcCode) LONA_FFC[c.code] = c.ffcCode;
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
+
 // Codes pays = groupements vus en UEC/UCI (par construction). Un groupement FR qui en
 // est un désigne un étranger en course FR — pas un club, ne qualifie pas pour le pool.
 const COUNTRIES = new Set();
 for (const src of loaded) {
-  if (src.tag === 'FR') continue;
+  if (src.tag === 'FR' || src.tag === 'LONA') continue;
   for (const ev of (src.idx.events || [])) {
     for (const cls of (ev.classes || [])) {
       for (const c of (cls.competitors || [])) {
@@ -153,7 +165,8 @@ for (const ev of (expanded.events || [])) {
         ? c.by
         : (Number.isInteger(c.age) && c.age >= 3 && c.age <= 80 ? Number(year) - c.age : NaN);
       if (Number.isFinite(bySrc) && bySrc > 1900) p.byVotes.set(bySrc, (p.byVotes.get(bySrc) || 0) + 1);
-      const catCode = cls.perpetualClassCode || cls.className || '';
+      const rawCode = cls.perpetualClassCode || cls.className || '';
+      const catCode = (src.tag === 'LONA' && LONA_FFC[rawCode]) || rawCode;
       if (catCode) {
         p.cats.set(catCode, (p.cats.get(catCode) || 0) + 1);
         if (cls.className) {

@@ -18,6 +18,14 @@ const topArg = process.argv.find(a => a.startsWith('--top='));
 const TOP = topArg ? Math.max(100, parseInt(topArg.split('=')[1], 10) || 1500) : Infinity;
 const DIR = __dirname;
 const idx = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'pilots-index.json'), 'utf8'));
+// Lona Racing (courses de clubs) : même schéma slim, déjà filtré par la liste d'exclusion
+// à sa génération (le filtre ci-dessous reste appliqué : défense en profondeur). Optionnel.
+let lonaEvents = 0;
+try {
+  const lona = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'lona-index.json'), 'utf8'));
+  idx.events = (idx.events || []).concat(lona.events || []);
+  lonaEvents = (lona.events || []).length;
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
 
 // clubs.json : monorepo en priorité (existe aussi dans le site publié).
 // Surcharge CI via CLUBS_JSON (chemin relatif à la racine du dépôt) : le
@@ -113,7 +121,7 @@ const cov = pilots.reduce((s, p) => s + p.e, 0);
 const out = {
   _meta: {
     generated: new Date().toISOString().slice(0, 10),
-    source: 'pilots-index.json (' + (Number.isFinite(TOP) ? 'top ' + TOP : 'tous') + ' par engagements) + clubs.json',
+    source: 'pilots-index.json' + (lonaEvents ? ' + lona-index.json' : '') + ' (' + (Number.isFinite(TOP) ? 'top ' + TOP : 'tous') + ' par engagements) + clubs.json',
     pilots: pilots.length,
     coverage: Math.round(1000 * cov / total) / 10,
     ...(nExcluded ? { excludedPilots: nExcluded } : {}),
@@ -124,6 +132,7 @@ const out = {
 const outPath = path.join(DIR, '..', 'hub-search.json');
 fs.writeFileSync(outPath, JSON.stringify(out) + '\n');
 console.log(`clubs.json : ${path.relative(path.join(DIR, '..', '..'), clubPath)}`);
+console.log(`Lona : ${lonaEvents ? lonaEvents + ' épreuve(s) intégrée(s)' : 'absent (ignoré)'}`);
 console.log(`pilotes: ${pilots.length}, couverture: ${out._meta.coverage}% engagements, taille: ${(fs.statSync(outPath).size / 1024).toFixed(0)} Ko`);
 if (nExcluded) {
   console.log(`Exclusions RGPD : ${nExcluded} pilote(s) — ${excludedHits} engagement(s) filtré(s)`);
