@@ -4,7 +4,7 @@
 
 Application web statique (SPA) de consultation de statistiques BMX racing, alimentée par l'API publique Sqorz **et par JSTiming** (compétitions UEC, depuis 2026-09-03). Elle permet de rechercher un coureur, visualiser ses performances par événement, comparer plusieurs coureurs, et naviguer dans les classements de championnats.
 
-Architecture : tout-en-un dans `index.html` (HTML + CSS + JS inline, ~3000 lignes). Pas de framework, pas de build step.
+Architecture : tout-en-un dans `index.html` (HTML + CSS + JS inline, ~4 100 lignes). Pas de framework, pas de build step. **Vue d'ensemble de la suite (7 dépôts, flux de données, workflow hebdo, RGPD, procédures) : `docs/ARCHITECTURE.md`.**
 
 ---
 
@@ -228,8 +228,8 @@ Depuis la spec `docs/superpowers/specs/2026-09-03-uec-jstiming-design.md`, les c
 
 - `manifest.json` lié dans `<head>` (`<link rel="manifest">`, `theme-color`, `apple-touch-icon`) ; `start_url`/`scope` relatifs (`./`)
 - `service-worker.js` enregistré (`navigator.serviceWorker.register('./service-worker.js')`) ; `CACHE_NAME = 'bmx-v5'`
-- Stratégie : réseau d'abord, fallback cache ; fallback de navigation vers le shell ; `pilots-index.json`/`uci-index.json` jamais mis en cache
-- Hors-ligne : shell uniquement (l'index de 79 Mo reste en ligne)
+- Stratégie : réseau d'abord, fallback cache (seules les réponses OK sont mises en cache) ; fallback de navigation vers le shell ; tous les index et fichiers de données (`NO_CACHE` : `pilots-index`, `uci-index`, `uec-index`, `uci-worldcup-index`, `lona-index`, `perf-rankings`, `hub-search`, `field-strength-*`) jamais mis en cache par le service worker
+- Hors-ligne : shell uniquement (l'index de ~81 Mo reste en ligne)
 
 ## URLs web Sqorz (navigation)
 
@@ -275,7 +275,7 @@ Le cache *slim* compresse automatiquement les clés JSON pour économiser de l'e
 
 ## Index des pilotes (`pilots-index.json`)
 
-Fichier pré-construit (≈79 Mo) généré par `build-index.js` et régénéré hebdomadairement. Il agrège tous les pilotes de toutes les organisations de la région FR et permet la recherche côté client sans requête API.
+Fichier pré-construit (≈81 Mo, publié sur R2, jamais commité) généré par `build-index.js` et régénéré hebdomadairement. Il agrège tous les pilotes de toutes les organisations de la région FR et permet la recherche côté client sans requête API.
 
 Structure interne : tableau de pilotes avec leurs participations à des événements, indexé par nom normalisé.
 
@@ -308,13 +308,15 @@ La comparaison 2 pilotes a son propre mini-sélecteur de niveau (mêmes parties,
 
 | Fichier | Rôle |
 |---------|------|
-| `index.html` | Application complète (HTML/CSS/JS inline, ~3500 lignes) |
+| `index.html` | Application complète (HTML/CSS/JS inline, ~4 100 lignes) |
 | `build-index.js` | Script de génération des index (`pilots-index.json` FR + `uci-index.json` UCI) |
 | `build-uec.js` | Script de génération de l'index UEC (`uec-index.json`) depuis JSTiming — crawl Node, cache `.cache/uec/` |
 | `build-uciworldcup.js` | Script de génération de l'index Coupe du monde UCI (`uci-worldcup-index.json`) depuis l'API uci.org — crawl Node, cache `.cache/uciworldcup/`, spec `docs/superpowers/specs/2026-09-14-uci-worldcup-design.md` |
 | `build-field.js` | Helper partagé : forces de plateau par classe (indice v2) — scoring v1 sur slim, ratings annuels, 2 passes, sorties `field-strength-{fr,uec}.json` (+ metas). Utilisé par `build-index.js`, `build-uec.js`, et en CLI |
 | `field-strength-fr.json` / `field-strength-uec.json` | `{v, generated, medFs, classes: {clé: [fs, n]}}` — forces de plateau (jamais édités à la main, metas commitées, données sur R2) |
 | `uec-index.json` | Index UEC (Coupe/Championnats d'Europe) — ne pas éditer à la main |
+| `build-lona.js` / `lona-index.json` | Index Lona Racing (engagés + classements), RGPD appliqué, publié sur R2 par une étape isolée du workflow — détail dans `PROJECT-CONTEXT.md` et `docs/ARCHITECTURE.md` |
+| `tools/check-publish.cjs` | Garde-fou avant publication R2 (JSON valides, taille ≥ 90 % de la semaine précédente) |
 | `uci-worldcup-index.json` | Index Coupe du monde UCI (Elite/U23, API uci.org) — ne pas éditer à la main |
 | `uci-index.json` | Index UCI (Mondiaux BMX Racing) — ne pas éditer à la main |
 | `service-worker.js` | Service Worker — cache du shell de l'app (PWA, enregistré dans `index.html`, chemins relatifs, index de données exclus du cache) |

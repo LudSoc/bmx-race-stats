@@ -1,5 +1,7 @@
 # Audit — sqorz_stats
 
+> **Document historique (août 2026).** Plusieurs constats ci-dessous ont été traités depuis : service worker enregistré et corrigé (chemins relatifs, index exclus du cache), manifest/PWA câblés, code mort supprimé, gros index sortis de git (publiés sur R2), ~400 tests (`node --test tests/*.test.js` dans chaque dépôt), exclusions RGPD appliquées à tous les index. L'état actuel est décrit dans `docs/ARCHITECTURE.md`.
+
 **Date :** août 2026 — **Périmètre :** code, performance, infrastructure, données, accessibilité, sécurité.
 Chaque constat est **vérifié** (mesures ou lecture du code) ; les propositions sont priorisées.
 
@@ -7,7 +9,7 @@ Chaque constat est **vérifié** (mesures ou lecture du code) ; les propositions
 
 ## 1. Vue d'ensemble
 
-SPA statique (1 fichier `index.html`, ~3 600 lignes HTML+CSS+JS inline) qui recherche un pilote BMX dans un index pré-calculé (`pilots-index.json`, ~79 Mo, régénéré chaque semaine) + un index UCI (`uci-index.json`, ~3 Mo) ajouté récemment. Déployée sur GitHub Pages. Aucun build, aucun framework, **aucun test**.
+SPA statique (1 fichier `index.html`, ~3 600 lignes à l'époque ; ~4 100 aujourd'hui) qui recherche un pilote BMX dans un index pré-calculé (`pilots-index.json`, ~79 Mo, régénéré chaque semaine) + un index UCI (`uci-index.json`, ~3 Mo) ajouté récemment. Déployée sur GitHub Pages. Aucun build, aucun framework (à l'époque : aucun test ; il y en a désormais).
 
 Points forts constatés :
 - Échappement systématique des données via `escape()` (bonne hygiène XSS) ; liens externes `rel="noopener"`.

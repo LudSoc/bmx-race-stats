@@ -2,6 +2,9 @@
 
 **[🇬🇧 English](#english) · [🇫🇷 Français](#français)**
 
+> 🏗️ Architecture de la suite (dépôts, flux de données, workflow hebdo, RGPD) : [docs/ARCHITECTURE.md](https://github.com/LudSoc/bmx-race-stats/blob/main/docs/ARCHITECTURE.md) · Suite architecture (repos, data flow, weekly workflow, GDPR): same link.
+
+
 Part of [BMX-Race Hub](https://ludsoc.github.io/bmx-race-hub/) — BMX Race statistics tools.
 
 ---

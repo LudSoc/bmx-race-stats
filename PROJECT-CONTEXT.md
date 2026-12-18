@@ -8,7 +8,7 @@
 
 **bmx-race-stats** — SPA statique de stats BMX : recherche un pilote, affiche son historique complet, stats agrégées, graphiques, championnats, comparaison de 2 pilotes. Déployée sur GitHub Pages : `https://ludsoc.github.io/bmx-race-stats/`.
 
-**Architecture** : tout-en-un dans `index.html` (~3 440 lignes : CSS inline + HTML + 4 blocs `<script>`). Aucun framework, aucun build step. Les données viennent d'un **fichier pré-construit** `pilots-index.json` (~79 Mo) — **pas d'appels API au runtime** (sauf rien : tout est dans l'index).
+**Architecture** : tout-en-un dans `index.html` (~4 100 lignes : CSS inline + HTML + 5 blocs `<script>`). Aucun framework, aucun build step. Les données viennent d'un **fichier pré-construit** `pilots-index.json` (~81 Mo) — **pas d'appels API au runtime** (sauf rien : tout est dans l'index).
 
 C'est un outil de la suite « BMX-Race » (frères : `bmx-race-head2head`, `bmx-race-club`, `bmx-race-category`), tous partageant le même `pilots-index.json` et le même thème.
 
@@ -20,13 +20,19 @@ C'est un outil de la suite « BMX-Race » (frères : `bmx-race-head2head`, `bmx-
 |---------|------|
 | `index.html` | L'app complète (HTML+CSS+JS inline + `common.js`). |
 | `common.js` | Socle partagé 100 % sans DOM (`window.BmxCommon` : norm/escape/humanError, zScore, phases, `expandIndex` — modes `false` économe / `'chrono'` phases chronométrées seules, `loadIndexCached` à cache meta.json, helpers purs de l'indice perf, `formatDataDates`). Chargé avant `index.html` (`./common.js`) et par les apps sœurs (club/h2h/category) via `https://ludsoc.github.io/bmx-race-stats/common.js` (+ fallback local `../bmx-race-stats/common.js`). Testé par `tests/common.test.js`. Toute évolution d'une fonction partagée se fait ICI, pas dans les apps. |
-| `pilots-index.json` | Index pré-calculé de tous les pilotes FR (~79 Mo). **Généré, jamais édité à la main.** |
+| `pilots-index.json` | Index pré-calculé de tous les pilotes FR (~81 Mo). **Généré, jamais édité à la main.** |
 | `uci-index.json` | Index UCI (Mondiaux BMX Racing, ~2,8 Mo). Chargé en **arrière-plan** après l'index FR, optionnel (si absent, l'app continue sans l'onglet UCI). **Généré, jamais édité à la main.** |
 | `uec-index.json` | Index UEC (Coupe/Championnats d'Europe via JSTiming, ~10 Mo). Chargé en **arrière-plan** après l'index FR (onglet 🇪🇺 UEC + refresh de la recherche affichée à son arrivée), optionnel. **Généré par `build-uec.js`, jamais édité à la main.** |
 | `build-index.js` | Script Node qui génère les index par région (`node build-index.js [regionCode...]` ; par défaut FR + UCI). |
 | `build-uec.js` | Script Node qui génère `uec-index.json` depuis JSTiming (`node build-uec.js [--limit N] [--match SUBSTR] [--no-cache]`) — crawl des pages Inertia (`data-payload`), cache de contenu `.cache/uec/`. |
 | `build-field.js` | Helper partagé : forces de plateau par classe (indice v2, spec force-plateau) — scoring v1 sur slim, ratings annuels, 2 passes, sorties `field-strength-{fr,uec}.json` (+ metas). Utilisé par `build-index.js` (FR+UCI), `build-uec.js` (UEC, run complet seul.) et en CLI (`node build-field.js <index…> <out.json>`). |
 | `field-strength-fr.json` / `field-strength-uec.json` (+ `.meta.json` commitées) | `{v, generated, medFs, classes: {clé: [fs, n]}}` (~650 Ko / ~70 Ko). Chargés en **arrière-plan** (optionnels, fallback v1 silencieux), jamais édités à la main. |
+| `categories-2026.json` | Référentiel unifié des catégories, **grille FFC 2026 en pivot** : bandes d'âge (U7…Master) + années de naissance, tranches d'âge du référentiel Sqorz avec leurs codes et libellés LRP, et le catalogue Lona Racing de la saison 2026 (76 libellés : club avec année de naissance et libellés FFC, sexe, années de naissance, bandes, code `LONA:…`). **Généré, jamais édité à la main** (`node tools/build-categories-map.cjs`, `--check` pour vérifier qu'il est à jour). |
+| `categories-ref.json` / `lrp-categories.json` | Sources du mapping : 206 codes Sqorz (+ UCI/UEC) et libellés LRP 2026, chacune rattachée à une `trancheKey`. |
+| `build-lona.js` | Extrait la grille « Liste des engagés » d'une page Lona Racing (WEBDEV, `div id="A3_<ligne>_<col>"`) et la range dans l'espace canonique des catégories : une classe par catégorie Lona, code `LONA:<sexe><années>` (suffixes `#n` / `:CR` si même intervalle), bandes FFC recalculées. Les libellés sont cherchés **tels quels** dans `categories-2026.json` (libellé inconnu = erreur, pas de seconde autorité sur les âges). Si un fichier de résultats Lona est fourni (bouton « Courses » : grille A212 par catégorie), le rang de chaque pilote est recopié dans `rank` (DNS/DSQ/DNF encodés comme dans l'app). Une page : `node build-lona.js <page.html> [--year 2026] [--event "…"] [--date AAAA-MM-JJ] [--out fichier.json]`. Toutes les épreuves : `node build-lona.js --dir .cache/lona [--out lona-index.json]` (lit `manifest.json`). |
+| `lona-index.json` | Index Lona Racing de la saison (18 épreuves, 250 classes, 5 304 pilotes), **au schéma slim commun** (`{ generated, season, orgs:[{accountCode:'lona'}], totals, events:[{account, event, classes:[{className, perpetualClassCode (`LONA:…`), total, sex, format, ages, bands, competitors:[{fn, ln, rank, plate, gn, d:[], by?}]}], series:[]}], series:[] }`) : chargé comme UCI/UEC par `BmxCommon.loadIndexCached` dans **toutes** les apps de la suite (Stats, Catégorie, Club, Face-à-face) et agrégé par `tools/build-hub-search.cjs` et `tools/build-perf-rankings.cjs`. `gn` = code club Sqorz quand `clubs.json` désigne le club sans ambiguïté (sinon nom Lona) ; `by` seulement pour une catégorie à une seule année de naissance ; **ni licence, ni NIP, ni code UCI publiés**. Généré par `build-lona.js --dir`, jamais commité (`.gitignore`), publié sur R2 par le workflow hebdo ; `lona-index.meta.json` (sha256 + totaux) commitée. Exclusions RGPD appliquées. |
+| `tools/crawl-lona.cjs` | Collecte les pages Engagés + résultats des épreuves listées sur lona-racing.fr vers `.cache/lona` (grille A3 réduite, JSON des classements par catégorie + `manifest.json`). Passe par un navigateur (WEBDEV ne rend rien sans JS) : Playwright n'est pas une dépendance du projet (`npm i --no-save playwright-core`, `CHROME_PATH` pour pointer le Chrome ; le workflow fait exactement cela). `node tools/crawl-lona.cjs [--out .cache/lona] [--limit N]`. |
+| `tests/lona-parse.test.js` (+ fixtures `lona-engages-montmelian-2026-11-01.html` et `lona-engages-coupe-loire-2026-06-14.html`) | Tests du convertisseur Lona et de la grille FFC 2026 : 18 classes / 323 pilotes, bandes recalculées, 4 bandes scindées, 40 ans et + → `m30p`, 7FR/7GR → U9, libellé inconnu et gabarit déplacé en erreur ; index agrégé sur 2 épreuves (club + libellés FFC `U9 Garçon`, `Homme 30 et +`), catalogue de la saison (76 libellés, 5 304 engagés). Fixtures = relevés Playwright réduits à la table A3. |
 | `tests/uec-parse.test.js` | Tests unitaires des helpers de parsing de `build-uec.js` (`node --test tests/`). |
 | `tests/e2e-uec.js` | E2E hors navigateur : exécute l'IIFE d'`index.html` (**`common.js` pré-chargé**) avec les index réels, vérifie recherche/rendu/indice UEC + ligne 🏅 en comparaison (`node tests/e2e-uec.js`). |
 | `tests/common.test.js` | Tests unitaires du socle partagé (`node --test tests/`) : utils, score de rang (cas Merlin Guigo), constance/proxy finale, dates par source, expansion, chargeur (fetch stubbé). |
@@ -124,6 +130,7 @@ Rendu : `renderPerfComponent` (composant « 🏅 Indice de performance » dans l
 - `main()` : par défaut `FR` → `pilots-index.json` puis `UCI` → `uci-index.json` ; on peut passer une liste en CLI (ex. `node build-index.js UCI`).
 - **Déduplication des séries** par nom normalisé (`norm(seriesName)`) : si 2 orgs ont la même série, on garde celle avec le plus de manches (`rankEvents`), les autres vont dans `coOrgs`.
 - Filtres : événements avec `publish !== false`, classes vides sautées, phases filtrées si pas de `phaseName`/`result`. `slimCompetitor` conserve les **champs chrono** de l'API (`time`, `hillTime`, `corner2Time` → `tm`/`ht`/`ct`) quand présents (épreuves chronométrées par transpondeur — spec chronos-transpondeur).
+- **Normalisation du code de classe** (`class-code.js`) : le `gender` source (0=F, 1=M, mélange=X) sert uniquement à corriger un `perpetualClassCode` incohérent avec la composition réelle (ex. classe « U7 GARCON » codée `U7FR` → `U7GR` ; classe mixte → `U7`). Le sexe n'est **jamais écrit dans l'index** ; sans certitude (gender absent), le code d'origine est conservé.
 - Sortie par région : `{ generated, orgs, events, series }` (JSON.stringify, non minifié). Le workflow GitHub commite `pilots-index.json` ET `uci-index.json`.
 
 ### Orga UEC (`build-uec.js`)
@@ -160,7 +167,7 @@ Rendu : `renderPerfComponent` (composant « 🏅 Indice de performance » dans l
 ## PWA / déploiement
 
 - `manifest.json` **lié** dans `<head>` (`<link rel="manifest">`) + `theme-color` + `apple-touch-icon` ; `start_url`/`scope` relatifs (`./`) pour le sous-chemin. Icônes 192/512 (`icons/`).
-- `service-worker.js` **enregistré** (voir section Service Worker). L'app est installable (Android Chrome : bannière/menu → « Ajouter à l'écran d'accueil » ; iOS Safari : Partager → « Sur l'écran d'accueil »). Hors-ligne = shell uniquement (l'index de 79 Mo reste en ligne).
+- `service-worker.js` **enregistré** (voir section Service Worker). L'app est installable (Android Chrome : bannière/menu → « Ajouter à l'écran d'accueil » ; iOS Safari : Partager → « Sur l'écran d'accueil »). Hors-ligne = shell uniquement (l'index de ~81 Mo reste en ligne).
 - GitHub Pages : tout est statique, aucun build. Le cron GitHub Actions régénère `pilots-index.json` + `uci-index.json` chaque lundi et les commit.
 
 ---
@@ -168,7 +175,7 @@ Rendu : `renderPerfComponent` (composant « 🏅 Indice de performance » dans l
 ## Pièges & conventions à respecter
 
 - **Ne jamais éditer `pilots-index.json` à la main** — le régénérer via `node build-index.js`.
-- L'app lit l'index avec **streaming + progress bar** : tout le parsing est synchrone après téléchargement (~79 Mo décompressé) ; ne pas casser ce flux.
+- L'app lit l'index avec **streaming + progress bar** : tout le parsing est synchrone après téléchargement (~81 Mo décompressé) ; ne pas casser ce flux.
 - Ne pas oublier le double niveau de compression : clés courtes dans le JSON, puis `expandIndex()` au chargement.
 - `norm()` est partout : toute nouvelle recherche doit l'utiliser (accents, casse).
 - Les codes spéciaux `>= 100000` doivent être gérés via `specialResultLabel()` (DNS ≥ 103000, DSQ ≥ 101000, DNF ≥ 100000).
