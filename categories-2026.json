@@ -1,0 +1,3312 @@
+{
+  "_meta": {
+    "title": "Référentiel unifié des catégories BMX — grille FFC 2026 en pivot",
+    "version": 1,
+    "updated": "2026-12-16",
+    "eventYear": 2026,
+    "ageRule": "âge = année de l’épreuve − année de naissance",
+    "reference": "FFC 2026, art. 6.1.002 — bandes U7 (5-6) à Master (30 et +)",
+    "generatedBy": "tools/build-categories-map.cjs",
+    "sources": {
+      "grid": "ffc.fr / ffcpaca.fr — catégories d’âge 2026",
+      "sqorz": "categories-ref.json",
+      "lrp": "lrp-categories.json",
+      "lona": "relevé des pages Engagés de la saison 2026 (18 épreuves) — 5304 engagés"
+    },
+    "decisionLog": [
+      "La grille FFC 2026 borne les âges ; les tranches Sqorz sont des intervalles explicites qui peuvent fusionner plusieurs bandes (m17-24 = U19 + U23 + 23-24 ans).",
+      "Une bande FFC scindée en deux courses (Lona, comités) n’est jamais fusionnée : les codes LONA:… restent distincts et portent la tranche en métadonnée.",
+      "7FR / 7GR visaient la tranche U7 alors que la grille 2026 place 7 ans en U9 : corrigés (le libellé reste « 7 ans »).",
+      "Les catégories Lona se recalculent à chaque saison : les âges sont dérivés de l’année de l’épreuve, le mapping n’est pas figé entre deux grilles FFC.",
+      "Lona : deux familles de libellés (club avec année de naissance, FFC avec bande d’âge) sont ramenées aux mêmes bandes FFC ; une classe sans année (cruiser open) reçoit le code LONA:<sexe>OPEN.",
+      "Une classe Lona qui tombe dans une seule tranche (hors Novice, open, mixte) porte un ffcCode : code régional Sqorz dans lequel l’app Catégorie la fusionne (ex. « Piou-Piou (G de 2019) » → U9GR). Les classes multi-tranches gardent leur code LONA:….",
+      "Deux libellés Lona de même intervalle d’âge reçoivent des codes suffixés #1/#2 : l’identité d’une classe reste son libellé."
+    ]
+  },
+  "grid": {
+    "eventYear": 2026,
+    "ageRule": "âge = année de l’épreuve − année de naissance",
+    "bands": [
+      {
+        "code": "U7",
+        "label": "U7",
+        "ages": [
+          5,
+          6
+        ],
+        "birthYears": [
+          2020,
+          2021
+        ]
+      },
+      {
+        "code": "U9",
+        "label": "U9",
+        "ages": [
+          7,
+          8
+        ],
+        "birthYears": [
+          2018,
+          2019
+        ]
+      },
+      {
+        "code": "U11",
+        "label": "U11",
+        "ages": [
+          9,
+          10
+        ],
+        "birthYears": [
+          2016,
+          2017
+        ]
+      },
+      {
+        "code": "U13",
+        "label": "U13",
+        "ages": [
+          11,
+          12
+        ],
+        "birthYears": [
+          2014,
+          2015
+        ]
+      },
+      {
+        "code": "U15",
+        "label": "U15",
+        "ages": [
+          13,
+          14
+        ],
+        "birthYears": [
+          2012,
+          2013
+        ]
+      },
+      {
+        "code": "U17",
+        "label": "U17",
+        "ages": [
+          15,
+          16
+        ],
+        "birthYears": [
+          2010,
+          2011
+        ]
+      },
+      {
+        "code": "U19",
+        "label": "U19",
+        "ages": [
+          17,
+          18
+        ],
+        "birthYears": [
+          2008,
+          2009
+        ]
+      },
+      {
+        "code": "U23",
+        "label": "U23",
+        "ages": [
+          19,
+          22
+        ],
+        "birthYears": [
+          2004,
+          2007
+        ]
+      },
+      {
+        "code": "SENIOR",
+        "label": "Sénior 23-29",
+        "ages": [
+          23,
+          29
+        ],
+        "birthYears": [
+          1997,
+          2003
+        ]
+      },
+      {
+        "code": "MASTER",
+        "label": "Master 30 et +",
+        "ages": [
+          30,
+          null
+        ],
+        "birthYears": [
+          null,
+          1996
+        ]
+      }
+    ]
+  },
+  "tranches": {
+    "fU7": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        5,
+        6
+      ],
+      "bands": [
+        "U7"
+      ],
+      "refCodes": [
+        "U7.C",
+        "U7FR"
+      ],
+      "lrp": [],
+      "band": "U7"
+    },
+    "gU7": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        5,
+        6
+      ],
+      "bands": [
+        "U7"
+      ],
+      "refCodes": [
+        "U7GR"
+      ],
+      "lrp": [],
+      "band": "U7"
+    },
+    "u7": {
+      "sex": "X",
+      "format": "20p",
+      "ages": [
+        5,
+        6
+      ],
+      "bands": [
+        "U7"
+      ],
+      "refCodes": [
+        "U7"
+      ],
+      "lrp": [],
+      "band": "U7",
+      "note": "Classe U7 sans sexe (libellés mixtes)."
+    },
+    "fU9": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        7,
+        8
+      ],
+      "bands": [
+        "U9"
+      ],
+      "refCodes": [
+        "7FR",
+        "8FR",
+        "F8",
+        "U9.C",
+        "U9F",
+        "U9FR"
+      ],
+      "lrp": [
+        "U9 FILLE"
+      ],
+      "band": "U9"
+    },
+    "gU9": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        7,
+        8
+      ],
+      "bands": [
+        "U9"
+      ],
+      "refCodes": [
+        "7GR",
+        "8GR",
+        "G8",
+        "U9G",
+        "U9GR"
+      ],
+      "lrp": [
+        "U9 GARÇON"
+      ],
+      "band": "U9"
+    },
+    "u9": {
+      "sex": "X",
+      "format": "20p",
+      "ages": [
+        7,
+        8
+      ],
+      "bands": [
+        "U9"
+      ],
+      "refCodes": [
+        "U9"
+      ],
+      "lrp": [],
+      "band": "U9",
+      "note": "Classe U9 sans sexe (libellés mixtes)."
+    },
+    "fU11": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        9,
+        10
+      ],
+      "bands": [
+        "U11"
+      ],
+      "refCodes": [
+        "10FR",
+        "9FR",
+        "F10",
+        "F9",
+        "U11.C",
+        "U11F",
+        "U11FR"
+      ],
+      "lrp": [
+        "U11 FILLE"
+      ],
+      "band": "U11"
+    },
+    "gU11": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        9,
+        10
+      ],
+      "bands": [
+        "U11"
+      ],
+      "refCodes": [
+        "10GR",
+        "9GR",
+        "G10",
+        "G9",
+        "U11G",
+        "U11GR"
+      ],
+      "lrp": [
+        "U11 GARÇON"
+      ],
+      "band": "U11"
+    },
+    "gU11N": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        9,
+        10
+      ],
+      "bands": [
+        "U11"
+      ],
+      "refCodes": [
+        "U11GNR"
+      ],
+      "lrp": [],
+      "band": "U11",
+      "note": "Suffixe N = niveau national, pas une tranche d’âge."
+    },
+    "u11": {
+      "sex": "X",
+      "format": "20p",
+      "ages": [
+        9,
+        10
+      ],
+      "bands": [
+        "U11"
+      ],
+      "refCodes": [
+        "U11"
+      ],
+      "lrp": [],
+      "band": "U11",
+      "note": "Classe U11 sans sexe (libellés mixtes)."
+    },
+    "fU13": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        11,
+        12
+      ],
+      "bands": [
+        "U13"
+      ],
+      "refCodes": [
+        "11FR",
+        "12FR",
+        "F11",
+        "F12",
+        "U13.C",
+        "U13F",
+        "U13FR"
+      ],
+      "lrp": [
+        "U13 FILLE"
+      ],
+      "band": "U13"
+    },
+    "gU13": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        11,
+        12
+      ],
+      "bands": [
+        "U13"
+      ],
+      "refCodes": [
+        "11GR",
+        "12GR",
+        "G11",
+        "G12",
+        "U13G",
+        "U13GR"
+      ],
+      "lrp": [
+        "U13 GARÇON"
+      ],
+      "band": "U13"
+    },
+    "gU13N": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        11,
+        12
+      ],
+      "bands": [
+        "U13"
+      ],
+      "refCodes": [
+        "U13GNR"
+      ],
+      "lrp": [],
+      "band": "U13",
+      "note": "Suffixe N = niveau national."
+    },
+    "u13": {
+      "sex": "X",
+      "format": "20p",
+      "ages": [
+        11,
+        12
+      ],
+      "bands": [
+        "U13"
+      ],
+      "refCodes": [
+        "U13"
+      ],
+      "lrp": [],
+      "band": "U13",
+      "note": "Classe U13 sans sexe (libellés mixtes)."
+    },
+    "fU15": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        13,
+        14
+      ],
+      "bands": [
+        "U15"
+      ],
+      "refCodes": [
+        "13FR",
+        "14FR",
+        "F13",
+        "F13N",
+        "F14",
+        "F14N",
+        "U15.C",
+        "U15F",
+        "U15FR"
+      ],
+      "lrp": [
+        "U15 FILLE",
+        "U15 FILLE NATIONALE"
+      ],
+      "band": "U15"
+    },
+    "gU15": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        13,
+        14
+      ],
+      "bands": [
+        "U15"
+      ],
+      "refCodes": [
+        "13GR",
+        "14GR",
+        "G13",
+        "G13N",
+        "G14",
+        "G14N",
+        "U15G",
+        "U15GR"
+      ],
+      "lrp": [
+        "U15 GARÇON",
+        "U15 GARÇON NATIONAL"
+      ],
+      "band": "U15"
+    },
+    "gU15N": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        13,
+        14
+      ],
+      "bands": [
+        "U15"
+      ],
+      "refCodes": [
+        "U15GNR"
+      ],
+      "lrp": [],
+      "band": "U15",
+      "note": "Suffixe N = niveau national."
+    },
+    "u15": {
+      "sex": "X",
+      "format": "20p",
+      "ages": [
+        13,
+        14
+      ],
+      "bands": [
+        "U15"
+      ],
+      "refCodes": [
+        "U15"
+      ],
+      "lrp": [],
+      "band": "U15",
+      "note": "Classe U15 sans sexe (libellés mixtes)."
+    },
+    "fU17": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        15,
+        16
+      ],
+      "bands": [
+        "U17"
+      ],
+      "refCodes": [
+        "F15",
+        "F15C",
+        "F15N",
+        "F16",
+        "F16C",
+        "F16N",
+        "U17F",
+        "U17FCHL",
+        "U17FR",
+        "U17FRCHP"
+      ],
+      "lrp": [
+        "U17 FILLE",
+        "U17 FILLE NATIONALE"
+      ],
+      "band": "U17"
+    },
+    "gU17": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        15,
+        16
+      ],
+      "bands": [
+        "U17"
+      ],
+      "refCodes": [
+        "G15",
+        "G15C",
+        "G15N",
+        "G16",
+        "G16C",
+        "G16N",
+        "U17G",
+        "U17GCHL",
+        "U17GR",
+        "U17GRCHP"
+      ],
+      "lrp": [
+        "U17 GARÇON",
+        "U17 GARÇON NATIONAL"
+      ],
+      "band": "U17"
+    },
+    "gU17N": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        15,
+        16
+      ],
+      "bands": [
+        "U17"
+      ],
+      "refCodes": [
+        "U17GNR"
+      ],
+      "lrp": [],
+      "band": "U17",
+      "note": "Suffixe N = niveau national."
+    },
+    "u17": {
+      "sex": "X",
+      "format": "20p",
+      "ages": [
+        15,
+        16
+      ],
+      "bands": [
+        "U17"
+      ],
+      "refCodes": [
+        "U17"
+      ],
+      "lrp": [],
+      "band": "U17",
+      "note": "Classe U17 sans sexe (libellés mixtes)."
+    },
+    "u19f": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        17,
+        18
+      ],
+      "bands": [
+        "U19"
+      ],
+      "refCodes": [
+        "JF",
+        "JFR",
+        "U19F",
+        "U19FR"
+      ],
+      "lrp": [
+        "U19 FEMME"
+      ],
+      "band": "U19"
+    },
+    "u19h": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        17,
+        18
+      ],
+      "bands": [
+        "U19"
+      ],
+      "refCodes": [
+        "JH",
+        "JHR",
+        "U19H",
+        "U19HR"
+      ],
+      "lrp": [
+        "U19 HOMME"
+      ],
+      "band": "U19"
+    },
+    "u23f": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        19,
+        22
+      ],
+      "bands": [
+        "U23"
+      ],
+      "refCodes": [
+        "U23F",
+        "U23FR"
+      ],
+      "lrp": [
+        "ELITE U23 FEMME"
+      ],
+      "band": "U23"
+    },
+    "u23h": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        19,
+        22
+      ],
+      "bands": [
+        "U23"
+      ],
+      "refCodes": [
+        "U23H",
+        "U23HR"
+      ],
+      "lrp": [
+        "ELITE U23 HOMME"
+      ],
+      "band": "U23"
+    },
+    "f15p": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        15,
+        null
+      ],
+      "bands": [
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "C15+F"
+      ],
+      "lrp": [],
+      "note": "Femme 15+ (orga de club, ESC Bicross)."
+    },
+    "f17-24": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        17,
+        24
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR"
+      ],
+      "refCodes": [
+        "F1724",
+        "F1724N"
+      ],
+      "lrp": [],
+      "note": "Bande U19+U23 et 23-24 ans."
+    },
+    "f17p": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        17,
+        null
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "F15+R",
+        "F17+",
+        "F17+N",
+        "F17+R",
+        "F1724R"
+      ],
+      "lrp": [
+        "FEMME 17+",
+        "FEMME 17+ NATIONALE"
+      ],
+      "note": "Femme 17+ : ouverte, seule tranche F couvrant 23-24 ans."
+    },
+    "f25p": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        25,
+        null
+      ],
+      "bands": [
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "F25+",
+        "F25+N"
+      ],
+      "lrp": []
+    },
+    "m17-24": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        17,
+        24
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR"
+      ],
+      "refCodes": [
+        "C1724",
+        "H1724",
+        "H1724N",
+        "H1724R"
+      ],
+      "lrp": [
+        "HOMME 17/24",
+        "HOMME 17/24 NATIONAL"
+      ],
+      "note": "Bande U19+U23 et 23-24 ans."
+    },
+    "m17-29": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        17,
+        29
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR"
+      ],
+      "refCodes": [
+        "C1729",
+        "H1729"
+      ],
+      "lrp": [],
+      "note": "Open 17/29 (Bretagne)."
+    },
+    "m17p": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        17,
+        null
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "H17+"
+      ],
+      "lrp": [],
+      "note": "Homme 17+ (indoor)."
+    },
+    "m25-29": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        25,
+        29
+      ],
+      "bands": [
+        "SENIOR"
+      ],
+      "refCodes": [
+        "H2529",
+        "H2529N",
+        "H2529R"
+      ],
+      "lrp": [
+        "HOMME 25/29",
+        "HOMME 25/29 NATIONAL"
+      ]
+    },
+    "m30-39": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        30,
+        39
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "H3039"
+      ],
+      "lrp": []
+    },
+    "m30p": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        30,
+        null
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "C30+",
+        "H30+",
+        "H30+N",
+        "H30+R",
+        "H3034",
+        "H35+",
+        "H40+",
+        "MA30+"
+      ],
+      "lrp": [
+        "HOMME 30+",
+        "HOMME 30+ NATIONAL"
+      ],
+      "band": "MASTER",
+      "note": "Master 30+ : aucune tranche 40+ en 20″ au référentiel."
+    },
+    "mOpen": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        null,
+        null
+      ],
+      "bands": [
+        "U7",
+        "U9",
+        "U11",
+        "U13",
+        "U15",
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "H1729R"
+      ],
+      "lrp": [],
+      "note": "Open toutes tranches (code détourné, Bretagne)."
+    },
+    "ef": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        19,
+        null
+      ],
+      "bands": [
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "EF",
+        "EFR"
+      ],
+      "lrp": [
+        "ELITE FEMME"
+      ],
+      "note": "Élite = niveau, pas une bande d’âge de la grille."
+    },
+    "eh": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        19,
+        null
+      ],
+      "bands": [
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "EH",
+        "EHR"
+      ],
+      "lrp": [
+        "ELITE HOMME"
+      ],
+      "note": "Élite = niveau, pas une bande d’âge de la grille."
+    },
+    "sf": {
+      "sex": "F",
+      "format": "20p",
+      "ages": [
+        null,
+        null
+      ],
+      "bands": [
+        "U7",
+        "U9",
+        "U11",
+        "U13",
+        "U15",
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "SF",
+        "SFR"
+      ],
+      "lrp": [],
+      "note": "Supercross : classe ouverte réservée (derby)."
+    },
+    "sg": {
+      "sex": "M",
+      "format": "20p",
+      "ages": [
+        null,
+        null
+      ],
+      "bands": [
+        "U7",
+        "U9",
+        "U11",
+        "U13",
+        "U15",
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "SG",
+        "SGR"
+      ],
+      "lrp": [],
+      "note": "Supercross : classe ouverte réservée (derby)."
+    },
+    "tt": {
+      "sex": "X",
+      "format": "tt",
+      "ages": [
+        15,
+        null
+      ],
+      "bands": [
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "TT15"
+      ],
+      "lrp": [],
+      "note": "Contre-la-montre chronométré, format hors Annexe 2/3."
+    },
+    "crU15F": {
+      "sex": "F",
+      "format": "cruiser",
+      "ages": [
+        13,
+        14
+      ],
+      "bands": [
+        "U15"
+      ],
+      "refCodes": [
+        "CRU15F",
+        "CRU15FN",
+        "CRU15FR"
+      ],
+      "lrp": [],
+      "band": "U15"
+    },
+    "crU15G": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        13,
+        14
+      ],
+      "bands": [
+        "U15"
+      ],
+      "refCodes": [
+        "CRU15G",
+        "CRU15GN",
+        "CRU15GR"
+      ],
+      "lrp": [],
+      "band": "U15"
+    },
+    "crU17F": {
+      "sex": "F",
+      "format": "cruiser",
+      "ages": [
+        15,
+        16
+      ],
+      "bands": [
+        "U17"
+      ],
+      "refCodes": [
+        "CRU17F",
+        "CRU17FN",
+        "CRU17FR"
+      ],
+      "lrp": [],
+      "band": "U17"
+    },
+    "crU17G": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        15,
+        16
+      ],
+      "bands": [
+        "U17"
+      ],
+      "refCodes": [
+        "CRU17G",
+        "CRU17GN",
+        "CRU17GR"
+      ],
+      "lrp": [],
+      "band": "U17"
+    },
+    "crU19F": {
+      "sex": "F",
+      "format": "cruiser",
+      "ages": [
+        17,
+        18
+      ],
+      "bands": [
+        "U19"
+      ],
+      "refCodes": [
+        "CRU19F"
+      ],
+      "lrp": [],
+      "band": "U19"
+    },
+    "crF17-29": {
+      "sex": "F",
+      "format": "cruiser",
+      "ages": [
+        17,
+        29
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR"
+      ],
+      "refCodes": [
+        "CRF17+",
+        "CRF17+R",
+        "CRF1729",
+        "CRF1729N",
+        "CRF1729R",
+        "CRF1924",
+        "CRF2529"
+      ],
+      "lrp": [
+        "CRUISER FEMME 17/29"
+      ]
+    },
+    "crF30p": {
+      "sex": "F",
+      "format": "cruiser",
+      "ages": [
+        30,
+        null
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "CRF30+",
+        "CRF30+N",
+        "CRF30+R",
+        "CRF3039",
+        "CRF40+"
+      ],
+      "lrp": [
+        "CRUISER FEMME 30+"
+      ],
+      "band": "MASTER"
+    },
+    "crM17-24": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        17,
+        24
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR"
+      ],
+      "refCodes": [
+        "CR1724",
+        "CR1724N",
+        "CRH1724",
+        "CRH1724N",
+        "CRH1724R"
+      ],
+      "lrp": [
+        "CRUISER HOMME 17/24"
+      ]
+    },
+    "crM17-29": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        17,
+        29
+      ],
+      "bands": [
+        "U19",
+        "U23",
+        "SENIOR"
+      ],
+      "refCodes": [
+        "CRH1729"
+      ],
+      "lrp": []
+    },
+    "crM25-29": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        25,
+        29
+      ],
+      "bands": [
+        "SENIOR"
+      ],
+      "refCodes": [
+        "CR2529",
+        "CR2529N",
+        "CRH2529",
+        "CRH2529N",
+        "CRH2529R"
+      ],
+      "lrp": [
+        "CRUISER HOMME 25/29"
+      ]
+    },
+    "crM30-39": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        30,
+        39
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "CR3034",
+        "CR3039",
+        "CR3039N",
+        "CR3539",
+        "CRH3034",
+        "CRH3034R",
+        "CRH3039",
+        "CRH3039N",
+        "CRH3039R",
+        "CRH3539",
+        "CRH3539R"
+      ],
+      "lrp": [
+        "CRUISER HOMME 30/39"
+      ]
+    },
+    "crM40-44": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        40,
+        44
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "CR4044",
+        "CR4044N",
+        "CRH4044",
+        "CRH4044N",
+        "CRH4044R",
+        "CRH4044Rxx"
+      ],
+      "lrp": [
+        "CRUISER HOMME 40/44"
+      ]
+    },
+    "crM40p": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        40,
+        null
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "CRH40+",
+        "CRH40+R",
+        "CRH4049"
+      ],
+      "lrp": []
+    },
+    "crM45p": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        45,
+        null
+      ],
+      "bands": [
+        "MASTER"
+      ],
+      "refCodes": [
+        "CR45+",
+        "CRH45+",
+        "CRH45+N",
+        "CRH45+R",
+        "CRH4549",
+        "CRH50+"
+      ],
+      "lrp": [
+        "CRUISER HOMME 45+"
+      ]
+    },
+    "crOpenF": {
+      "sex": "F",
+      "format": "cruiser",
+      "ages": [
+        null,
+        null
+      ],
+      "bands": [
+        "U7",
+        "U9",
+        "U11",
+        "U13",
+        "U15",
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "CR1329R.C",
+        "CR30+R.C"
+      ],
+      "lrp": [],
+      "note": "Cruiser open (13/29 ou 30+ selon l’orga)."
+    },
+    "crOpenM": {
+      "sex": "M",
+      "format": "cruiser",
+      "ages": [
+        null,
+        null
+      ],
+      "bands": [
+        "U7",
+        "U9",
+        "U11",
+        "U13",
+        "U15",
+        "U17",
+        "U19",
+        "U23",
+        "SENIOR",
+        "MASTER"
+      ],
+      "refCodes": [
+        "CR1329R",
+        "CR30+R",
+        "CRU19HR"
+      ],
+      "lrp": [],
+      "note": "Cruiser open (13/29, 30+ ou 34 et moins selon l’orga)."
+    }
+  },
+  "lona": {
+    "season": {
+      "season": 2026,
+      "events": 18,
+      "pilots": 5304,
+      "url": "https://lona-racing.fr/",
+      "source": "relevé des pages Engagés de la saison 2026 (18 épreuves)"
+    },
+    "classes": {
+      "U7 et U9 Garçon + Fille": {
+        "sex": "X",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "u7",
+          "u9"
+        ],
+        "code": "LONA:X2018-2021",
+        "note": "Classe mixte : garçons et filles dans la même course.",
+        "pilots": 50
+      },
+      "U11 et U13 Garçon et Fille": {
+        "sex": "X",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2014,
+          2017
+        ],
+        "ages": [
+          9,
+          12
+        ],
+        "bands": [
+          "U11",
+          "U13"
+        ],
+        "trancheKeys": [
+          "u11",
+          "u13"
+        ],
+        "code": "LONA:X2014-2017",
+        "note": "Classe mixte : garçons et filles dans la même course.",
+        "pilots": 26
+      },
+      "U15 et + Garçon et Fille + Cruiser": {
+        "sex": "X",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2013,
+          null
+        ],
+        "ages": [
+          13,
+          null
+        ],
+        "bands": [
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crU15F",
+          "crU15G",
+          "crU17F",
+          "crU17G",
+          "crF17-29",
+          "crF30p",
+          "crM17-29",
+          "crM30-39",
+          "crM40p"
+        ],
+        "code": "LONA:X2013-",
+        "note": "Classe mixte : garçons et filles dans la même course.",
+        "pilots": 22
+      },
+      "U9 Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2019
+        ],
+        "ages": [
+          7,
+          8
+        ],
+        "bands": [
+          "U9"
+        ],
+        "trancheKeys": [
+          "gU9"
+        ],
+        "code": "LONA:M2018-2019",
+        "pilots": 804,
+        "ffcCode": "U9GR",
+        "ffcTranche": "gU9"
+      },
+      "U13 Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2014,
+          2015
+        ],
+        "ages": [
+          11,
+          12
+        ],
+        "bands": [
+          "U13"
+        ],
+        "trancheKeys": [
+          "gU13"
+        ],
+        "code": "LONA:M2014-2015",
+        "pilots": 690,
+        "ffcCode": "U13GR",
+        "ffcTranche": "gU13"
+      },
+      "U11Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2016,
+          2017
+        ],
+        "ages": [
+          9,
+          10
+        ],
+        "bands": [
+          "U11"
+        ],
+        "trancheKeys": [
+          "gU11"
+        ],
+        "code": "LONA:M2016-2017#2",
+        "pilots": 673,
+        "ffcCode": "U11GR",
+        "ffcTranche": "gU11"
+      },
+      "U15 Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2012,
+          2013
+        ],
+        "ages": [
+          13,
+          14
+        ],
+        "bands": [
+          "U15"
+        ],
+        "trancheKeys": [
+          "gU15"
+        ],
+        "code": "LONA:M2012-2013#2",
+        "pilots": 545,
+        "ffcCode": "U15GR",
+        "ffcTranche": "gU15"
+      },
+      "U17 Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2010,
+          2011
+        ],
+        "ages": [
+          15,
+          16
+        ],
+        "bands": [
+          "U17"
+        ],
+        "trancheKeys": [
+          "gU17"
+        ],
+        "code": "LONA:M2010-2011#2",
+        "pilots": 329,
+        "ffcCode": "U17GR",
+        "ffcTranche": "gU17"
+      },
+      "U7 Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2020,
+          2021
+        ],
+        "ages": [
+          5,
+          6
+        ],
+        "bands": [
+          "U7"
+        ],
+        "trancheKeys": [
+          "gU7"
+        ],
+        "code": "LONA:M2020-2021#2",
+        "pilots": 325,
+        "ffcCode": "U7GR",
+        "ffcTranche": "gU7"
+      },
+      "Cruiser Homme": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          null,
+          null
+        ],
+        "ages": [
+          null,
+          null
+        ],
+        "bands": [
+          "U7",
+          "U9",
+          "U11",
+          "U13",
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crOpenM"
+        ],
+        "code": "LONA:MOPEN",
+        "pilots": 169
+      },
+      "U11 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2016,
+          2017
+        ],
+        "ages": [
+          9,
+          10
+        ],
+        "bands": [
+          "U11"
+        ],
+        "trancheKeys": [
+          "fU11"
+        ],
+        "code": "LONA:F2016-2017",
+        "pilots": 130,
+        "ffcCode": "U11FR",
+        "ffcTranche": "fU11"
+      },
+      "Homme 30 et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          1996,
+          null
+        ],
+        "ages": [
+          30,
+          null
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "m30p"
+        ],
+        "code": "LONA:M1996-",
+        "pilots": 113,
+        "ffcCode": "H30+R",
+        "ffcTranche": "m30p"
+      },
+      "U13 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2014,
+          2015
+        ],
+        "ages": [
+          11,
+          12
+        ],
+        "bands": [
+          "U13"
+        ],
+        "trancheKeys": [
+          "fU13"
+        ],
+        "code": "LONA:F2014-2015",
+        "pilots": 98,
+        "ffcCode": "U13FR",
+        "ffcTranche": "fU13"
+      },
+      "U11 Garçon Novice": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2016,
+          2017
+        ],
+        "ages": [
+          9,
+          10
+        ],
+        "bands": [
+          "U11"
+        ],
+        "trancheKeys": [
+          "gU11"
+        ],
+        "code": "LONA:M2016-2017#1",
+        "note": "Novice : niveau, pas une tranche d’âge.",
+        "pilots": 93
+      },
+      "U9 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2019
+        ],
+        "ages": [
+          7,
+          8
+        ],
+        "bands": [
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU9"
+        ],
+        "code": "LONA:F2018-2019",
+        "pilots": 78,
+        "ffcCode": "U9FR",
+        "ffcTranche": "fU9"
+      },
+      "Homme 17 ans et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2009,
+          null
+        ],
+        "ages": [
+          17,
+          null
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "m17p"
+        ],
+        "code": "LONA:M2009-",
+        "pilots": 77
+      },
+      "U15 Fille et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2013,
+          null
+        ],
+        "ages": [
+          13,
+          null
+        ],
+        "bands": [
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "fU15",
+          "f15p"
+        ],
+        "code": "LONA:F2013-#1",
+        "pilots": 71
+      },
+      "Homme 17/29": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          1997,
+          2009
+        ],
+        "ages": [
+          17,
+          29
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "m17-29"
+        ],
+        "code": "LONA:M1997-2009#2",
+        "pilots": 61,
+        "ffcCode": "C1729",
+        "ffcTranche": "m17-29"
+      },
+      "U19 Homme": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2008,
+          2009
+        ],
+        "ages": [
+          17,
+          18
+        ],
+        "bands": [
+          "U19"
+        ],
+        "trancheKeys": [
+          "u19h"
+        ],
+        "code": "LONA:M2008-2009",
+        "pilots": 43,
+        "ffcCode": "U19HR",
+        "ffcTranche": "u19h"
+      },
+      "U13-U15 Garçon Novice": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2012,
+          2015
+        ],
+        "ages": [
+          11,
+          14
+        ],
+        "bands": [
+          "U13",
+          "U15"
+        ],
+        "trancheKeys": [
+          "gU13",
+          "gU15"
+        ],
+        "code": "LONA:M2012-2015#2",
+        "pilots": 41
+      },
+      "Piou-Piou (G de 2019)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2019,
+          2019
+        ],
+        "ages": [
+          7,
+          7
+        ],
+        "bands": [
+          "U9"
+        ],
+        "trancheKeys": [
+          "gU9"
+        ],
+        "code": "LONA:M2019",
+        "pilots": 37,
+        "ffcCode": "U9GR",
+        "ffcTranche": "gU9"
+      },
+      "Piccolos (G de 2020 et 2021)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2020,
+          2021
+        ],
+        "ages": [
+          5,
+          6
+        ],
+        "bands": [
+          "U7"
+        ],
+        "trancheKeys": [
+          "gU7"
+        ],
+        "code": "LONA:M2020-2021#1",
+        "pilots": 36,
+        "ffcCode": "U7GR",
+        "ffcTranche": "gU7"
+      },
+      "Homme 19/24": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2002,
+          2007
+        ],
+        "ages": [
+          19,
+          24
+        ],
+        "bands": [
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "m17-24"
+        ],
+        "code": "LONA:M2002-2007",
+        "pilots": 34,
+        "ffcCode": "H1724R",
+        "ffcTranche": "m17-24"
+      },
+      "U7 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2020,
+          2021
+        ],
+        "ages": [
+          5,
+          6
+        ],
+        "bands": [
+          "U7"
+        ],
+        "trancheKeys": [
+          "fU7"
+        ],
+        "code": "LONA:F2020-2021#2",
+        "pilots": 32,
+        "ffcCode": "U7FR",
+        "ffcTranche": "fU7"
+      },
+      "Minis 2 (G de 2016)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2016,
+          2016
+        ],
+        "ages": [
+          10,
+          10
+        ],
+        "bands": [
+          "U11"
+        ],
+        "trancheKeys": [
+          "gU11"
+        ],
+        "code": "LONA:M2016",
+        "pilots": 32,
+        "ffcCode": "U11GR",
+        "ffcTranche": "gU11"
+      },
+      "Poussins (G de 2018)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2018
+        ],
+        "ages": [
+          8,
+          8
+        ],
+        "bands": [
+          "U9"
+        ],
+        "trancheKeys": [
+          "gU9"
+        ],
+        "code": "LONA:M2018",
+        "pilots": 31,
+        "ffcCode": "U9GR",
+        "ffcTranche": "gU9"
+      },
+      "Minis 1 (G de 2017)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2017,
+          2017
+        ],
+        "ages": [
+          9,
+          9
+        ],
+        "bands": [
+          "U11"
+        ],
+        "trancheKeys": [
+          "gU11"
+        ],
+        "code": "LONA:M2017",
+        "pilots": 28,
+        "ffcCode": "U11GR",
+        "ffcTranche": "gU11"
+      },
+      "U15 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2012,
+          2013
+        ],
+        "ages": [
+          13,
+          14
+        ],
+        "bands": [
+          "U15"
+        ],
+        "trancheKeys": [
+          "fU15"
+        ],
+        "code": "LONA:F2012-2013",
+        "pilots": 27,
+        "ffcCode": "U15FR",
+        "ffcTranche": "fU15"
+      },
+      "Cruiser Homme 17 ans et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2009,
+          null
+        ],
+        "ages": [
+          17,
+          null
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crM17-29",
+          "crM30-39",
+          "crM40p"
+        ],
+        "code": "LONA:M2009-:CR",
+        "pilots": 26
+      },
+      "Cruiser Homme 45 et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1981,
+          null
+        ],
+        "ages": [
+          45,
+          null
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crM45p"
+        ],
+        "code": "LONA:M1981-",
+        "pilots": 26,
+        "ffcCode": "CRH45+R",
+        "ffcTranche": "crM45p"
+      },
+      "Cruiser Homme 15 ans et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2011,
+          null
+        ],
+        "ages": [
+          15,
+          null
+        ],
+        "bands": [
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crU17G",
+          "crM17-29",
+          "crM30-39",
+          "crM40p"
+        ],
+        "code": "LONA:M2011-",
+        "pilots": 25
+      },
+      "Cruiser Femme 17 ans et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2009,
+          null
+        ],
+        "ages": [
+          17,
+          null
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crF17-29",
+          "crF30p"
+        ],
+        "code": "LONA:F2009-",
+        "pilots": 25
+      },
+      "U7 et U9 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU7",
+          "fU9"
+        ],
+        "code": "LONA:F2018-2021#2",
+        "pilots": 21
+      },
+      "Cruiser Femme": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          null,
+          null
+        ],
+        "ages": [
+          null,
+          null
+        ],
+        "bands": [
+          "U7",
+          "U9",
+          "U11",
+          "U13",
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crOpenF"
+        ],
+        "code": "LONA:FOPEN",
+        "pilots": 20
+      },
+      "U13 + U15 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2012,
+          2015
+        ],
+        "ages": [
+          11,
+          14
+        ],
+        "bands": [
+          "U13",
+          "U15"
+        ],
+        "trancheKeys": [
+          "fU13",
+          "fU15"
+        ],
+        "code": "LONA:F2012-2015",
+        "pilots": 19
+      },
+      "Cruiser Homme 30/39": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1987,
+          1996
+        ],
+        "ages": [
+          30,
+          39
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crM30-39"
+        ],
+        "code": "LONA:M1987-1996:CR",
+        "pilots": 19,
+        "ffcCode": "CRH3039R",
+        "ffcTranche": "crM30-39"
+      },
+      "Cadets 1 (G de 2015)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2015,
+          2015
+        ],
+        "ages": [
+          11,
+          11
+        ],
+        "bands": [
+          "U13"
+        ],
+        "trancheKeys": [
+          "gU13"
+        ],
+        "code": "LONA:M2015",
+        "pilots": 19,
+        "ffcCode": "U13GR",
+        "ffcTranche": "gU13"
+      },
+      "Juniors CDL (G de 2010 et 2011)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2010,
+          2011
+        ],
+        "ages": [
+          15,
+          16
+        ],
+        "bands": [
+          "U17"
+        ],
+        "trancheKeys": [
+          "gU17"
+        ],
+        "code": "LONA:M2010-2011#1",
+        "pilots": 18,
+        "ffcCode": "U17GR",
+        "ffcTranche": "gU17"
+      },
+      "Les as du guidon - 40 ans et + (de 1986 et -)": {
+        "sex": "M",
+        "sexSource": "engages",
+        "format": "20p",
+        "birthYears": [
+          1986,
+          null
+        ],
+        "ages": [
+          40,
+          null
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "m30p"
+        ],
+        "code": "LONA:M1986-",
+        "pilots": 18,
+        "ffcCode": "H30+R",
+        "ffcTranche": "m30p"
+      },
+      "Cruiser Homme 17/29": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1997,
+          2009
+        ],
+        "ages": [
+          17,
+          29
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "crM17-29"
+        ],
+        "code": "LONA:M1997-2009:CR",
+        "pilots": 17
+      },
+      "Cruiser Femme 30 et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1996,
+          null
+        ],
+        "ages": [
+          30,
+          null
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crF30p"
+        ],
+        "code": "LONA:F1996-",
+        "pilots": 17,
+        "ffcCode": "CRF30+R",
+        "ffcTranche": "crF30p"
+      },
+      "Ecoliers (G de 2012 et 2013)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2012,
+          2013
+        ],
+        "ages": [
+          13,
+          14
+        ],
+        "bands": [
+          "U15"
+        ],
+        "trancheKeys": [
+          "gU15"
+        ],
+        "code": "LONA:M2012-2013#1",
+        "pilots": 17,
+        "ffcCode": "U15GR",
+        "ffcTranche": "gU15"
+      },
+      "Cadets 2 (G de 2014)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2014,
+          2014
+        ],
+        "ages": [
+          12,
+          12
+        ],
+        "bands": [
+          "U13"
+        ],
+        "trancheKeys": [
+          "gU13"
+        ],
+        "code": "LONA:M2014",
+        "pilots": 17,
+        "ffcCode": "U13GR",
+        "ffcTranche": "gU13"
+      },
+      "U17 Cruiser Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2010,
+          2011
+        ],
+        "ages": [
+          15,
+          16
+        ],
+        "bands": [
+          "U17"
+        ],
+        "trancheKeys": [
+          "crU17G"
+        ],
+        "code": "LONA:M2010-2011:CR",
+        "pilots": 16,
+        "ffcCode": "CRU17GR",
+        "ffcTranche": "crU17G"
+      },
+      "U17 FILLE": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2010,
+          2011
+        ],
+        "ages": [
+          15,
+          16
+        ],
+        "bands": [
+          "U17"
+        ],
+        "trancheKeys": [
+          "fU17"
+        ],
+        "code": "LONA:F2010-2011#1",
+        "pilots": 16,
+        "ffcCode": "U17FR",
+        "ffcTranche": "fU17"
+      },
+      "Elites CDL (G de 1997 à 2009)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          1997,
+          2009
+        ],
+        "ages": [
+          17,
+          29
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "m17-24",
+          "m25-29"
+        ],
+        "code": "LONA:M1997-2009#1",
+        "pilots": 16
+      },
+      "Homme 25/29": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          1997,
+          2001
+        ],
+        "ages": [
+          25,
+          29
+        ],
+        "bands": [
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "m25-29"
+        ],
+        "code": "LONA:M1997-2001",
+        "pilots": 15,
+        "ffcCode": "H2529R",
+        "ffcTranche": "m25-29"
+      },
+      "Homme 17/24": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2002,
+          2009
+        ],
+        "ages": [
+          17,
+          24
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "m17-24"
+        ],
+        "code": "LONA:M2002-2009",
+        "pilots": 14,
+        "ffcCode": "H1724R",
+        "ffcTranche": "m17-24"
+      },
+      "U15 Cruiser Garçon": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2012,
+          2013
+        ],
+        "ages": [
+          13,
+          14
+        ],
+        "bands": [
+          "U15"
+        ],
+        "trancheKeys": [
+          "crU15G"
+        ],
+        "code": "LONA:M2012-2013:CR",
+        "pilots": 14,
+        "ffcCode": "CRU15GR",
+        "ffcTranche": "crU15G"
+      },
+      "Cruiser Homme 40/44": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1982,
+          1986
+        ],
+        "ages": [
+          40,
+          44
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crM40-44"
+        ],
+        "code": "LONA:M1982-1986",
+        "pilots": 14,
+        "ffcCode": "CRH4044R",
+        "ffcTranche": "crM40-44"
+      },
+      "Femme 19 ans et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2007,
+          null
+        ],
+        "ages": [
+          19,
+          null
+        ],
+        "bands": [
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "u23f",
+          "f25p"
+        ],
+        "code": "LONA:F2007-",
+        "pilots": 14
+      },
+      "U19 Dame": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2008,
+          2009
+        ],
+        "ages": [
+          17,
+          18
+        ],
+        "bands": [
+          "U19"
+        ],
+        "trancheKeys": [
+          "u19f"
+        ],
+        "code": "LONA:F2008-2009",
+        "pilots": 12,
+        "ffcCode": "U19FR",
+        "ffcTranche": "u19f"
+      },
+      "U9 -U7 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU7",
+          "fU9"
+        ],
+        "code": "LONA:F2018-2021#5",
+        "pilots": 11
+      },
+      "Homme 19 et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2007,
+          null
+        ],
+        "ages": [
+          19,
+          null
+        ],
+        "bands": [
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "eh"
+        ],
+        "code": "LONA:M2007-",
+        "note": "Open 19+ : aucune tranche d’âge 19+ hors Élite (eh, niveau).",
+        "pilots": 10
+      },
+      "U13 -U15Garçon Novice": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2012,
+          2015
+        ],
+        "ages": [
+          11,
+          14
+        ],
+        "bands": [
+          "U13",
+          "U15"
+        ],
+        "trancheKeys": [
+          "gU13",
+          "gU15"
+        ],
+        "code": "LONA:M2012-2015#1",
+        "pilots": 10
+      },
+      "Femmes 13-24 ans (F de 2002 à 2013)": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2002,
+          2013
+        ],
+        "ages": [
+          13,
+          24
+        ],
+        "bands": [
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "fU15",
+          "fU17",
+          "u19f",
+          "u23f"
+        ],
+        "code": "LONA:F2002-2013",
+        "pilots": 10
+      },
+      "Seniors - 30-39 ans (H de 1987 à 1996)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          1987,
+          1996
+        ],
+        "ages": [
+          30,
+          39
+        ],
+        "bands": [
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "m30-39"
+        ],
+        "code": "LONA:M1987-1996",
+        "pilots": 10
+      },
+      "Poussines (F de 2017 à 2019)": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2017,
+          2019
+        ],
+        "ages": [
+          7,
+          9
+        ],
+        "bands": [
+          "U9",
+          "U11"
+        ],
+        "trancheKeys": [
+          "fU9",
+          "fU11"
+        ],
+        "code": "LONA:F2017-2019",
+        "pilots": 10
+      },
+      "U9-U7 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU7",
+          "fU9"
+        ],
+        "code": "LONA:F2018-2021#6",
+        "pilots": 9
+      },
+      "U 7 et U9 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU7",
+          "fU9"
+        ],
+        "code": "LONA:F2018-2021#1",
+        "pilots": 9
+      },
+      "U7-U9 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU7",
+          "fU9"
+        ],
+        "code": "LONA:F2018-2021#3",
+        "pilots": 9
+      },
+      "U9 + U7 Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2018,
+          2021
+        ],
+        "ages": [
+          5,
+          8
+        ],
+        "bands": [
+          "U7",
+          "U9"
+        ],
+        "trancheKeys": [
+          "fU7",
+          "fU9"
+        ],
+        "code": "LONA:F2018-2021#4",
+        "pilots": 8
+      },
+      "Jeunes Cruisers (G de 1997 à 2013)": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1997,
+          2013
+        ],
+        "ages": [
+          13,
+          29
+        ],
+        "bands": [
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "crU15G",
+          "crU17G",
+          "crM17-24",
+          "crM25-29"
+        ],
+        "code": "LONA:M1997-2013",
+        "pilots": 8
+      },
+      "Cruiser Dame 17 ans et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2009,
+          null
+        ],
+        "ages": [
+          17,
+          null
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crF17-29",
+          "crF30p"
+        ],
+        "code": "LONA:F2009-",
+        "pilots": 7
+      },
+      "Cruiser Femme 17/29": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          1997,
+          2009
+        ],
+        "ages": [
+          17,
+          29
+        ],
+        "bands": [
+          "U19",
+          "U23",
+          "SENIOR"
+        ],
+        "trancheKeys": [
+          "crF17-29"
+        ],
+        "code": "LONA:F1997-2009",
+        "pilots": 7,
+        "ffcCode": "CRF1729R",
+        "ffcTranche": "crF17-29"
+      },
+      "Cadettes (F de 2014 à 2016)": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2014,
+          2016
+        ],
+        "ages": [
+          10,
+          12
+        ],
+        "bands": [
+          "U11",
+          "U13"
+        ],
+        "trancheKeys": [
+          "fU11",
+          "fU13"
+        ],
+        "code": "LONA:F2014-2016",
+        "pilots": 7
+      },
+      "U15-U17 Fille et Femme 17 +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2013,
+          null
+        ],
+        "ages": [
+          13,
+          null
+        ],
+        "bands": [
+          "U15",
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "fU15",
+          "f15p"
+        ],
+        "code": "LONA:F2013-#2",
+        "pilots": 6
+      },
+      "U17 FILLE et Dame": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2010,
+          2011
+        ],
+        "ages": [
+          15,
+          16
+        ],
+        "bands": [
+          "U17"
+        ],
+        "trancheKeys": [
+          "fU17"
+        ],
+        "code": "LONA:F2010-2011#2",
+        "pilots": 5,
+        "ffcCode": "U17FR",
+        "ffcTranche": "fU17"
+      },
+      "Homme 25 et +": {
+        "sex": "M",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2001,
+          null
+        ],
+        "ages": [
+          25,
+          null
+        ],
+        "bands": [
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "m25-29",
+          "m30p"
+        ],
+        "code": "LONA:M2001-",
+        "pilots": 5
+      },
+      "U15 + U17 Cruiser Garçon + Femme": {
+        "sex": "X",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2010,
+          2013
+        ],
+        "ages": [
+          13,
+          16
+        ],
+        "bands": [
+          "U15",
+          "U17"
+        ],
+        "trancheKeys": [
+          "crU15G",
+          "crU15F",
+          "crU17G",
+          "crU17F"
+        ],
+        "code": "LONA:X2010-2013",
+        "note": "Classe mixte : garçons et filles dans la même course.",
+        "pilots": 5
+      },
+      "Cruiser Fille + U17 Fille + Femme 17 ans et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2011,
+          null
+        ],
+        "ages": [
+          15,
+          null
+        ],
+        "bands": [
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "crU17F",
+          "crF17-29",
+          "crF30p"
+        ],
+        "code": "LONA:F2011-:CR",
+        "pilots": 5
+      },
+      "U15-U17 Cruiser Fille": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "cruiser",
+        "birthYears": [
+          2010,
+          2013
+        ],
+        "ages": [
+          13,
+          16
+        ],
+        "bands": [
+          "U15",
+          "U17"
+        ],
+        "trancheKeys": [
+          "crU15F",
+          "crU17F"
+        ],
+        "code": "LONA:F2010-2013",
+        "pilots": 5
+      },
+      "U17 FILLE +Femme 17 et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2011,
+          null
+        ],
+        "ages": [
+          15,
+          null
+        ],
+        "bands": [
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "fU17",
+          "f17p"
+        ],
+        "code": "LONA:F2011-#2",
+        "pilots": 5
+      },
+      "Piccolettes (F de 2020 à 2021)": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2020,
+          2021
+        ],
+        "ages": [
+          5,
+          6
+        ],
+        "bands": [
+          "U7"
+        ],
+        "trancheKeys": [
+          "fU7"
+        ],
+        "code": "LONA:F2020-2021#1",
+        "pilots": 5,
+        "ffcCode": "U7FR",
+        "ffcTranche": "fU7"
+      },
+      "U17 FILLE + Femme 17 et +": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2011,
+          null
+        ],
+        "ages": [
+          15,
+          null
+        ],
+        "bands": [
+          "U17",
+          "U19",
+          "U23",
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "fU17",
+          "f17p"
+        ],
+        "code": "LONA:F2011-#1",
+        "pilots": 4
+      },
+      "Femmes 25 ans et + (F de 2001 et -)": {
+        "sex": "F",
+        "sexSource": "label",
+        "format": "20p",
+        "birthYears": [
+          2001,
+          null
+        ],
+        "ages": [
+          25,
+          null
+        ],
+        "bands": [
+          "SENIOR",
+          "MASTER"
+        ],
+        "trancheKeys": [
+          "f25p"
+        ],
+        "code": "LONA:F2001-",
+        "pilots": 4
+      }
+    },
+    "totals": {
+      "classes": 76,
+      "pilots": 5304,
+      "events": 18,
+      "multiBandClasses": 40
+    }
+  },
+  "anomalies": [
+    {
+      "code": "Jeunes Cruisers (G de 1997 à 2013)",
+      "level": "warning",
+      "message": "format cruiser déduit du seul libellé — la colonne « Cruiser » de la page Engagés est vide"
+    },
+    {
+      "code": "Les as du guidon - 40 ans et + (de 1986 et -)",
+      "level": "info",
+      "message": "aucune tranche 40+ en 20″ au référentiel : la classe retombe sur Master 30+ (m30p)"
+    },
+    {
+      "code": "F25+R (categories-ref.json)",
+      "level": "info",
+      "message": "code senior détourné pour des U11, exclu du référentiel (trancheKey null) — hors grille"
+    },
+    {
+      "code": "Les as du guidon - 40 ans et + (de 1986 et -)",
+      "level": "warning",
+      "message": "libellé sans marqueur de sexe — sexe M déduit des 18 engagés"
+    },
+    {
+      "code": "Femme 19 ans et +",
+      "level": "warning",
+      "message": "aucune tranche Sqorz pour l’âge 23, 24 — classe à ne jamais fusionner"
+    },
+    {
+      "code": "Femmes 13-24 ans (F de 2002 à 2013)",
+      "level": "warning",
+      "message": "aucune tranche Sqorz pour l’âge 23, 24 — classe à ne jamais fusionner"
+    },
+    {
+      "code": "LONA:M2016-2017",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : U11 Garçon Novice / U11Garçon"
+    },
+    {
+      "code": "LONA:M2012-2013",
+      "level": "warning",
+      "message": "3 libellés pour le même intervalle — codes suffixés : Ecoliers (G de 2012 et 2013) / U15 Cruiser Garçon / U15 Garçon"
+    },
+    {
+      "code": "LONA:M2010-2011",
+      "level": "warning",
+      "message": "3 libellés pour le même intervalle — codes suffixés : Juniors CDL (G de 2010 et 2011) / U17 Cruiser Garçon / U17 Garçon"
+    },
+    {
+      "code": "LONA:M2020-2021",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : Piccolos (G de 2020 et 2021) / U7 Garçon"
+    },
+    {
+      "code": "LONA:M2009-",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : Cruiser Homme 17 ans et + / Homme 17 ans et +"
+    },
+    {
+      "code": "LONA:F2013-",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : U15 Fille et + / U15-U17 Fille et Femme 17 +"
+    },
+    {
+      "code": "LONA:M1997-2009",
+      "level": "warning",
+      "message": "3 libellés pour le même intervalle — codes suffixés : Cruiser Homme 17/29 / Elites CDL (G de 1997 à 2009) / Homme 17/29"
+    },
+    {
+      "code": "LONA:M2012-2015",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : U13 -U15Garçon Novice / U13-U15 Garçon Novice"
+    },
+    {
+      "code": "LONA:F2020-2021",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : Piccolettes (F de 2020 à 2021) / U7 Fille"
+    },
+    {
+      "code": "LONA:F2009-",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : Cruiser Dame 17 ans et + / Cruiser Femme 17 ans et +"
+    },
+    {
+      "code": "LONA:F2018-2021",
+      "level": "warning",
+      "message": "6 libellés pour le même intervalle — codes suffixés : U 7 et U9 Fille / U7 et U9 Fille / U7-U9 Fille / U9 + U7 Fille / U9 -U7 Fille / U9-U7 Fille"
+    },
+    {
+      "code": "LONA:M1987-1996",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : Cruiser Homme 30/39 / Seniors - 30-39 ans (H de 1987 à 1996)"
+    },
+    {
+      "code": "LONA:F2010-2011",
+      "level": "warning",
+      "message": "2 libellés pour le même intervalle — codes suffixés : U17 FILLE / U17 FILLE et Dame"
+    },
+    {
+      "code": "LONA:F2011-",
+      "level": "warning",
+      "message": "3 libellés pour le même intervalle — codes suffixés : Cruiser Fille + U17 Fille + Femme 17 ans et + / U17 FILLE + Femme 17 et + / U17 FILLE +Femme 17 et +"
+    }
+  ]
+}

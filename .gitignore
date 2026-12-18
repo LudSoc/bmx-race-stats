@@ -17,3 +17,9 @@ field-strength-uec.json
 # Index Coupe du monde UCI (publié sur R2, jamais commité)
 uci-worldcup-index.json
 uci-worldcup-index.events.ndjson
+
+# Index Lona Racing (généré depuis .cache/lona, jamais commité)
+lona-index.json
+
+# Notes personnelles (jamais versionnées)
+AMELIORATIONS.md
